@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mesob Lunch · Owner</title>
+<style>
+:root{--bg:#faf6ef;--cd:#fff;--tx:#2a1d14;--mu:#7a6a5c;--ac:#c2410c;--ok:#15803d;--bd:#eadfce;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#17110c;--cd:#241a13;--tx:#f5ebe0;--mu:#b5a493;--ac:#fb923c;--ok:#4ade80;--bd:#3a2c20;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,"Noto Sans Ethiopic",sans-serif;max-width:900px;margin:auto}
+input,button,select{font:inherit;color:inherit;padding:9px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--cd)}button{cursor:pointer}
+.bx{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 6px 24px #0000001a}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.mu{color:var(--mu)}.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.k div{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px}.k b{font-size:26px;display:block}
+.b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.warn{border-color:var(--ac)}a{color:var(--ac)}
+</style></head><body>
+<div class="row"><h2>📊 Owner dashboard</h2><span><a href="kitchen.html">Kitchen</a> · <a href="rider.html">Rider</a></span></div>
+<div class="row" style="justify-content:flex-start"><input id="k" type="password" placeholder="Admin key"><button onclick="go()">Open</button></div>
+<div id="o"></div>
+<script>
+const DISH={1:'Shiro Wot',2:'Misir Wot',3:'Beyaynetu',4:'Firfir',5:'Pasta',6:'Doro Wot',7:'Key Wot',8:'Tibs',9:'Kitfo'};
+const ST={confirmed:'Confirmed',cooking:'Cooking',way:'On the way',delivered:'Delivered'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=new Date().toLocaleDateString('sv',{timeZone:'Africa/Addis_Ababa'}),etb=n=>'ETB '+Math.round(n).toLocaleString('en-US');
+let key=localStorage.getItem('ak')||'',D=null;document.getElementById('k').value=key;
+const H=()=>({'x-admin-key':key,'Content-Type':'application/json'});
+function go(){key=document.getElementById('k').value;localStorage.setItem('ak',key);load()}
+async function load(){
+  if(!key)return;const r=await fetch('/api/staff/orders',{headers:H()});
+  if(!r.ok){document.getElementById('o').innerHTML='<p class="mu">Wrong key.</p>';return}
+  D=await r.json();
+  if(D.me.role!=='admin'){document.getElementById('o').innerHTML='<p class="mu">Owner key needed.</p>';return}
+  draw();
+}
+function draw(){
+  const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&document.getElementById('o').contains(a))return;
+  const all=D.orders,ready=o=>o.paid||o.pay==='cod',live=all.filter(ready);
+  const td=live.filter(o=>o.dates.includes(today)&&!(o.skipped||[]).includes(today));
+  const rev=td.reduce((s,o)=>s+o.total/o.dates.length,0),active=live.filter(o=>o.dates.some(d=>d>=today)&&o.dates.length>1).length;
+  const un=td.filter(o=>!o.rider).length,pend=all.length-live.length;
+  let h=`<div class="k"><div><b>${td.length}</b>deliveries today</div><div><b>${etb(rev)}</b>today's value</div><div><b>${active}</b>active subscriptions</div><div class="${un?'warn':''}"><b>${un}</b>need a rider</div><div><b>${pend}</b>awaiting payment</div></div>`;
+  h+=`<div class="bx"><b>Riders</b><div class="b">${D.riders.length?D.riders.map(r=>`<span>${r.live?'🟢':'⚪'} ${esc(r.name)}</span>`).join(' · '):'<span class="mu">Add riders with the RIDERS setting on the server.</span>'}</div></div>`;
+  h+=`<div class="bx"><b>Menu</b>${D.menu.map(d=>`<div class="row" style="margin:6px 0"><span>${d.e} ${esc(d.n)}</span><span><input type="number" style="width:80px" value="${d.p}" onchange="mp(${d.id},{p:+this.value})"> <button class="${d.so?'on':''}" onclick="mp(${d.id},{so:${!d.so}})">Sold out</button> <button onclick="md(${d.id})">🗑</button></span></div>`).join('')}<hr><b>Add a dish</b><div class="b"><input id="dn" placeholder="Name"><input id="dp" type="number" placeholder="Price" style="width:90px"><input id="de" placeholder="Emoji" style="width:80px"><select id="dc"><option value="food">Food</option><option value="drink">Drink</option><option value="snack">Snack</option></select><button class="on" onclick="ma()">Add</button></div></div>`;
+  h+=`<h3>Today's deliveries</h3>`+(td.length?td.sort((a,b)=>String(a.slot).localeCompare(b.slot)).map(o=>{const s=o.sd===today?o.status:'confirmed';
+    return `<div class="bx ${o.rider?'':'warn'}"><div class="row"><b>#${esc(o.id)} · ${esc(o.slot)}</b><span class="mu">${ST[s]} · ${etb(o.total/o.dates.length)}</span></div>
+    <div>${o.items.map(i=>i.q+'× '+esc(i.n)).join(', ')}</div><div class="mu">${esc(o.addr)} · ${esc(o.phone)}${o.note?' · 📝 '+esc(o.note):''}</div>
+    <div class="b"><select onchange="as('${esc(o.id)}',this.value)"><option value="">Rider…</option>${D.riders.map(r=>`<option ${o.rider===r.name?'selected':''}>${esc(r.name)}</option>`).join('')}</select>${Object.entries(ST).map(([k,v])=>`<button class="${k===s?'on':''}" onclick="st('${esc(o.id)}','${k}')">${v}</button>`).join('')}</div></div>`}).join(''):'<p class="mu">Nothing scheduled for today.</p>');
+  document.getElementById('o').innerHTML=h;
+}
+async function p(url,m,b){await fetch(url,{method:m,headers:H(),body:JSON.stringify(b)});load()}
+const st=(id,status)=>p('/api/staff/orders/'+id,'PATCH',{status}),as=(id,rider)=>p('/api/staff/orders/'+id,'PATCH',{rider});
+const mp=(id,b)=>p('/api/admin/menu/'+id,'PATCH',b),md=id=>p('/api/admin/menu/'+id,'DELETE'),ma=()=>{const n=dn.value.trim(),pr=+dp.value;if(!n||!pr)return;p('/api/admin/menu','POST',{n,p:pr,e:de.value||'🍽️',c:dc.value})};
+const so0=id=>{const s=new Set(D.soldOut);s.has(id)?s.delete(id):s.add(id);p('/api/admin/soldout','PUT',{ids:[...s]})};
+load();setInterval(load,15000);
+</script></body></html>

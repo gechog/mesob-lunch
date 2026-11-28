@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mesob Lunch · Kitchen</title>
+<style>
+:root{--bg:#faf6ef;--cd:#fff;--tx:#2a1d14;--mu:#7a6a5c;--ac:#c2410c;--ok:#15803d;--bd:#eadfce;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#17110c;--cd:#241a13;--tx:#f5ebe0;--mu:#b5a493;--ac:#fb923c;--ok:#4ade80;--bd:#3a2c20;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,"Noto Sans Ethiopic",sans-serif;max-width:760px;margin:auto}
+input,button{font:inherit;color:inherit;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd)}button{cursor:pointer}
+.bx{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mu{color:var(--mu)}.on{background:var(--ac);border-color:var(--ac);color:#fff}.b{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.big{font-size:22px;font-weight:700}.tot span{display:inline-block;margin:0 14px 6px 0}
+</style></head><body>
+<h2>🍲 Kitchen</h2>
+<div class="row" style="justify-content:flex-start"><input id="k" type="password" placeholder="Admin key"><button onclick="go()">Open</button></div>
+<div id="o"></div>
+<script>
+const today=new Date().toLocaleDateString('sv',{timeZone:'Africa/Addis_Ababa'});
+const ST={confirmed:'Confirmed',cooking:'Cooking',way:'On the way',delivered:'Delivered'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let key=localStorage.getItem('ak')||'';document.getElementById('k').value=key;
+function go(){key=document.getElementById('k').value;localStorage.setItem('ak',key);load()}
+async function load(){
+  if(!key)return;
+  const r=await fetch('/api/staff/orders',{headers:{'x-admin-key':key}});
+  if(!r.ok){document.getElementById('o').innerHTML='<p class="mu">Wrong key.</p>';return}
+  const all=(await r.json()).orders;
+  const ready=o=>o.paid||o.pay==='cod';
+  const td=all.filter(o=>ready(o)&&o.dates.includes(today)&&!(o.skipped||[]).includes(today));
+  const tomorrow=new Date(Date.now()+864e5).toLocaleDateString('sv',{timeZone:'Africa/Addis_Ababa'});
+  const nx=all.filter(o=>ready(o)&&o.dates.includes(tomorrow)&&!(o.skipped||[]).includes(tomorrow));
+  const sum=l=>{const m={};l.forEach(o=>o.items.forEach(i=>m[i.n]=(m[i.n]||0)+i.q));return m};
+  const tot=m=>Object.entries(m).map(([n,q])=>`<span><b class="big">${q}</b> ${esc(n)}</span>`).join('')||'<span class="mu">Nothing</span>';
+  const pend=all.filter(o=>!ready(o)).length;
+  let h=`<div class="bx"><b>To cook today (${today})</b><div class="tot" style="margin-top:8px">${tot(sum(td))}</div></div>
+  <div class="bx"><b>Tomorrow, so you can shop and prep</b><div class="tot" style="margin-top:8px">${tot(sum(nx))}</div></div>
+  <p class="mu">${td.length} deliveries today · ${pend} waiting for payment</p>`;
+  h+=td.sort((a,b)=>String(a.slot).localeCompare(b.slot)).map(o=>{
+    const st=o.sd===today?o.status:'confirmed',cash=o.pay==='cod'?Math.round(o.total/o.dates.length):0;
+    const map=o.lat?`https://www.google.com/maps?q=${esc(o.lat)},${esc(o.lng)}`:esc(o.link||'');
+    return `<div class="bx"><div class="row"><b>#${esc(o.id)} · ${esc(o.slot)}</b><span class="mu">${ST[st]}</span></div>
+    <div>${o.items.map(i=>i.q+'× '+esc(i.n)).join(', ')}</div>
+    ${o.note?`<div>📝 ${esc(o.note)}</div>`:''}
+    <div class="mu">${esc(o.addr)}</div>
+    <div class="row"><a href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a>${map.startsWith('http')?`<a href="${map}" target="_blank" rel="noopener">📍 Map</a>`:''}${cash?`<b>Collect ETB ${cash}</b>`:''}</div>
+    <div class="b">${Object.entries(ST).slice(0,2).map(([k,v])=>`<button class="${k===st?'on':''}" onclick="setSt('${esc(o.id)}','${k}')">${v}</button>`).join('')}</div></div>`}).join('');
+  document.getElementById('o').innerHTML=h;
+}
+async function setSt(id,s){await fetch('/api/staff/orders/'+id,{method:'PATCH',headers:{'x-admin-key':key,'Content-Type':'application/json'},body:JSON.stringify({status:s})});load()}
+load();setInterval(load,15000);
+</script></body></html>

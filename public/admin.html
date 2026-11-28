@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mesob Lunch · Administrator Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --cd: #ffffff;
+      --cd-sub: #f1f5f9;
+      --tx: #0f172a;
+      --tx-sub: #334155;
+      --mu: #64748b;
+      --ac: #ff462d;
+      --ac-light: #fff1ef;
+      --ac-hover: #e02e17;
+      --ac-glow: rgba(255, 70, 45, 0.28);
+      --ok: #10b981;
+      --ok-light: #ecfdf5;
+      --warn: #f59e0b;
+      --warn-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --bd: #e2e8f0;
+      --bd-light: #f1f5f9;
+      --sh-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --sh-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --sh-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      color-scheme: light;
+      box-sizing: border-box;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090d16;
+        --cd: #131926;
+        --cd-sub: #1e2638;
+        --tx: #f8fafc;
+        --tx-sub: #cbd5e1;
+        --mu: #94a3b8;
+        --ac: #ff5740;
+        --ac-light: #2a1513;
+        --ac-hover: #ff462d;
+        --ac-glow: rgba(255, 87, 64, 0.35);
+        --ok: #34d399;
+        --ok-light: #062b1e;
+        --bd: #242f45;
+        --bd-light: #1a2334;
+        --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+        --sh-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: 'Plus Jakarta Sans', system-ui, 'Noto Sans Ethiopic', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 70px;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--bd);
+      background: var(--cd);
+      border-radius: var(--r-md);
+      padding: 9px 16px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    button:active { transform: scale(0.97); }
+    .pri { background: var(--ac); border-color: var(--ac); color: #fff; font-weight: 800; box-shadow: 0 4px 14px var(--ac-glow); }
+    .pri:hover { background: var(--ac-hover); }
+    .sec { background: var(--cd); border: 1.5px solid var(--bd); color: var(--tx); }
+    .sec:hover { border-color: var(--ac); background: var(--cd-sub); }
+    .ok-btn { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 800; }
+    .warn-btn { background: var(--warn); border-color: var(--warn); color: #fff; font-weight: 800; }
+    .purple-btn { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 800; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--bd);
+      border-radius: var(--r-md);
+      background: var(--cd);
+      color: var(--tx);
+      margin: 6px 0 12px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ac); box-shadow: 0 0 0 3px var(--ac-glow); }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      background: color-mix(in srgb, var(--cd) 88%, transparent);
+      border-bottom: 1px solid var(--bd);
+      padding: 12px 24px;
+    }
+    .header-inner {
+      max-width: 1160px; margin: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-title { font-weight: 800; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+    .admin-pill {
+      background: var(--purple-light); color: var(--purple); border: 1px solid #ddd6fe;
+      padding: 3px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    }
+
+    /* Sub-nav Tab Switcher */
+    .tab-bar {
+      display: flex; gap: 8px; background: var(--cd-sub); border-radius: 30px; padding: 4px; border: 1px solid var(--bd);
+    }
+    .tab-btn {
+      border: none; background: transparent; padding: 8px 18px; border-radius: 24px;
+      font-size: 13px; font-weight: 800; color: var(--mu); transition: all 0.16s ease;
+    }
+    .tab-btn.on { background: var(--cd); color: var(--tx); box-shadow: var(--sh-sm); }
+
+    main { max-width: 1160px; margin: 24px auto; padding: 0 20px; }
+    .card { background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-xl); padding: 24px; margin-bottom: 20px; box-shadow: var(--sh-sm); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi { background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-lg); padding: 18px; box-shadow: var(--sh-sm); }
+    .kpi b { font-size: 26px; font-weight: 800; display: block; margin-bottom: 2px; letter-spacing: -0.5px; }
+    .mu { color: var(--mu); }
+
+    .role-pill {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      padding: 3px 9px; border-radius: 16px; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .role-customer { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+    .role-rider    { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+    .role-kitchen  { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+    .role-admin    { background: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; }
+
+    .dish-grid-admin {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px;
+    }
+    .dish-card-admin {
+      background: var(--cd); border: 1.5px solid var(--bd); border-radius: var(--r-lg);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+    .dish-card-admin.sold-out { opacity: 0.65; border-style: dashed; background: var(--cd-sub); }
+
+    .date-section-header {
+      background: var(--cd-sub); border: 1.5px solid var(--bd); border-radius: var(--r-md);
+      padding: 12px 18px; margin: 20px 0 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-xl);
+      max-width: 540px; width: 100%; padding: 26px; box-shadow: var(--sh-lg);
+      max-height: 90vh; overflow-y: auto;
+    }
+
+    #toast {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 12px 24px; border-radius: 30px;
+      font-weight: 700; font-size: 14px; box-shadow: var(--sh-lg);
+      z-index: 200; display: none; text-align: center; max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header id="adminHeader" style="display:none">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="brand-title">
+          <span>🍲 Mesob Command</span>
+          <span class="admin-pill">ADMIN</span>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn on" id="navOrdersBtn" onclick="switchTab('orders')">📦 Orders by Date</button>
+          <button class="tab-btn" id="navMenuBtn" onclick="switchTab('menu')">🍽️ Menu Management</button>
+          <button class="tab-btn" id="navUsersBtn" onclick="switchTab('users')">👥 User Roles</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="sec" style="font-size:12px;padding:6px 12px" onclick="boot()">↻ Refresh</button>
+        <a href="/" target="_blank"><button class="sec" style="font-size:12px;padding:6px 12px">🍽️ View User App ↗</button></a>
+        <button class="sec" style="font-size:12px;padding:6px 12px;color:var(--ac)" onclick="logout()">🚪 Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="adminMain">
+    <!-- Login Screen -->
+    <div style="max-width:440px;margin:60px auto" class="card" id="loginCard">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:46px;margin-bottom:8px">👑</div>
+        <h2>Administrator Sign In</h2>
+        <p class="mu" style="font-size:13px;margin-top:4px">Access Orders by Date, Menu Categories, and User Role Assignment.</p>
+      </div>
+      <form onsubmit="event.preventDefault();doLogin(this.ident.value, this.pwd.value)">
+        <label style="font-size:13px;font-weight:700">Administrator Username or Phone
+          <input name="ident" placeholder="Username or 09…" autocomplete="username" required autofocus>
+        </label>
+        <label style="font-size:13px;font-weight:700">Password
+          <input type="password" name="pwd" placeholder="••••••••" autocomplete="current-password" required>
+        </label>
+        <button class="pri" style="width:100%;padding:14px;font-size:15px;margin-top:4px" type="submit">Unlock Admin Console ➔</button>
+      </form>
+    </div>
+
+    <!-- Active Tab Container -->
+    <div id="adminContent" style="display:none"></div>
+  </main>
+
+  <!-- Modal Layer for Dishes & Confirmations -->
+  <div id="modalLayer"></div>
+
+  <div id="toast"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const etb = n => 'ETB ' + Math.round(n).toLocaleString('en-US');
+    const today = new Date().toLocaleDateString('sv', { timeZone: 'Africa/Addis_Ababa' });
+    const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString('sv', { timeZone: 'Africa/Addis_Ababa' });
+
+    let token = localStorage.getItem('ml_admin_token') || '';
+    let currentTab = 'orders';
+    let ordersData = [];
+    let usersData = [];
+    let dishesData = [];
+    let orderDateFilter = 'all';
+    let orderStatusFilter = 'all';
+    let menuCategoryFilter = 'all';
+    let menuFastingFilter = 'all';
+
+    function toast(msg) {
+      const el = $('#toast'); el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.style.display = 'none', 3000);
+    }
+
+    const H = () => ({
+      ...(token ? { 'Authorization': 'Bearer ' + token } : {}),
+      'Content-Type': 'application/json'
+    });
+
+    async function doLogin(identifier, password) {
+      try {
+        const r = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const j = await r.json();
+        if (j.token && j.user?.role === 'admin') {
+          token = j.token;
+          localStorage.setItem('ml_admin_token', token);
+          toast(`✓ Welcome, Administrator ${j.user.name}!`);
+          boot();
+        } else if (j.user && j.user.role !== 'admin') {
+          toast('Account does not have Administrator privileges.');
+        } else {
+          toast(j.error || 'Invalid credentials');
+        }
+      } catch (e) { toast('Connection error'); }
+    }
+
+    function logout() {
+      token = '';
+      localStorage.removeItem('ml_admin_token');
+      location.reload();
+    }
+
+    function switchTab(t) {
+      currentTab = t;
+      $('#navOrdersBtn').classList.toggle('on', t === 'orders');
+      $('#navMenuBtn').classList.toggle('on', t === 'menu');
+      $('#navUsersBtn').classList.toggle('on', t === 'users');
+      render();
+    }
+
+    async function boot() {
+      if (!token) {
+        $('#adminHeader').style.display = 'none';
+        $('#loginCard').style.display = 'block';
+        $('#adminContent').style.display = 'none';
+        return;
+      }
+
+      try {
+        const [oRes, uRes, mRes] = await Promise.all([
+          fetch('/api/staff/orders', { headers: H() }),
+          fetch('/api/admin/users', { headers: H() }),
+          fetch('/api/menu')
+        ]);
+
+        if (!oRes.ok || !uRes.ok) {
+          logout();
+          return;
+        }
+
+        ordersData = (await oRes.json()).orders || [];
+        usersData = (await uRes.json()).users || [];
+        dishesData = (await mRes.json()).dishes || [];
+
+        $('#adminHeader').style.display = 'block';
+        $('#loginCard').style.display = 'none';
+        $('#adminContent').style.display = 'block';
+        render();
+      } catch (e) {
+        toast('Error loading admin data');
+      }
+    }
+
+    function render() {
+      if (currentTab === 'orders') renderOrdersTab();
+      else if (currentTab === 'menu') renderMenuTab();
+      else if (currentTab === 'users') renderUsersTab();
+    }
+
+    // =========================================================================
+    // 1. ORDERS PAGE: GROUPED & FILTERED BY DATES
+    // =========================================================================
+    function renderOrdersTab() {
+      const tdOrders = ordersData.filter(o => o.dates.includes(today));
+      const nxOrders = ordersData.filter(o => o.dates.includes(tomorrow));
+      const todayRev = tdOrders.reduce((s, o) => s + o.total / o.dates.length, 0);
+      const ridersList = usersData.filter(u => u.role === 'rider');
+
+      // Unique delivery dates across all orders
+      const allDatesSet = new Set();
+      ordersData.forEach(o => (o.dates || []).forEach(d => allDatesSet.add(d)));
+      const sortedDates = Array.from(allDatesSet).sort();
+
+      // Filtered orders
+      let list = ordersData;
+      if (orderStatusFilter !== 'all') {
+        list = list.filter(o => o.status === orderStatusFilter);
+      }
+      if (orderDateFilter === 'today') {
+        list = list.filter(o => o.dates.includes(today));
+      } else if (orderDateFilter === 'tomorrow') {
+        list = list.filter(o => o.dates.includes(tomorrow));
+      } else if (orderDateFilter === 'future') {
+        list = list.filter(o => o.dates.some(d => d > tomorrow));
+      }
+
+      // Group filtered orders by primary date
+      const dateGroups = {};
+      list.forEach(o => {
+        const d = (o.dates || [])[0] || 'Unknown Date';
+        if (!dateGroups[d]) dateGroups[d] = [];
+        dateGroups[d].push(o);
+      });
+
+      let h = `
+        <div class="grid-4">
+          <div class="kpi"><b>${tdOrders.length}</b>Today's Orders (${today})</div>
+          <div class="kpi"><b style="color:var(--ok)">${etb(todayRev)}</b>Today's Revenue</div>
+          <div class="kpi"><b>${nxOrders.length}</b>Tomorrow's Orders (${tomorrow})</div>
+          <div class="kpi"><b>${ordersData.length}</b>All Time Orders</div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>📦 Orders Management by Delivery Date</h2>
+              <p class="mu" style="font-size:13px;margin-top:2px">Orders are categorized by delivery date. Courier delivers to desk, then customer confirms receipt.</p>
+            </div>
+            <button class="sec" style="font-size:12px;padding:8px 14px" onclick="exportOrdersCsv()">📥 Export CSV</button>
+          </div>
+
+          <!-- Date Filter Pills -->
+          <div style="display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap">
+            <button class="sec" style="border-radius:20px;font-size:12px;padding:6px 14px;${orderDateFilter === 'all' ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="orderDateFilter='all';renderOrdersTab()">All Dates (${ordersData.length})</button>
+            <button class="sec" style="border-radius:20px;font-size:12px;padding:6px 14px;${orderDateFilter === 'today' ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="orderDateFilter='today';renderOrdersTab()">📅 Today (${today}) · ${tdOrders.length}</button>
+            <button class="sec" style="border-radius:20px;font-size:12px;padding:6px 14px;${orderDateFilter === 'tomorrow' ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="orderDateFilter='tomorrow';renderOrdersTab()">🗓️ Tomorrow (${tomorrow}) · ${nxOrders.length}</button>
+            <button class="sec" style="border-radius:20px;font-size:12px;padding:6px 14px;${orderDateFilter === 'future' ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="orderDateFilter='future';renderOrdersTab()">📆 Upcoming Dates</button>
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+            ${[
+              ['all', 'All Statuses'],
+              ['confirmed', '✅ Confirmed'],
+              ['cooking', '👩‍🍳 Cooking (Kitchen)'],
+              ['way', '🛵 Out for Delivery (Rider)'],
+              ['arrived', '📍 Arrived (Awaiting Customer)'],
+              ['delivered', '🎉 Delivered (Customer Confirmed)'],
+              ['cancelled', '❌ Cancelled']
+            ].map(([id, label]) => `
+              <button class="sec" style="border-radius:14px;font-size:11px;padding:5px 11px;${orderStatusFilter === id ? 'background:var(--ac);color:#fff;border-color:var(--ac)' : ''}" onclick="orderStatusFilter='${id}';renderOrdersTab()">${label}</button>
+            `).join('')}
+          </div>
+
+          <!-- Search Orders -->
+          <input id="orderSearch" placeholder="Search by Order ID, phone, customer name, or address…" style="margin-bottom:16px" oninput="filterOrders(this.value)">
+
+          <div id="ordersContainer">
+            ${Object.keys(dateGroups).length ? Object.keys(dateGroups).sort().map(d => {
+              const dOrders = dateGroups[d];
+              const dRev = dOrders.reduce((s, o) => s + (o.total / (o.dates || []).length), 0);
+              const isTodayDate = d === today;
+              const isTomorrowDate = d === tomorrow;
+
+              return `
+                <div class="date-section-header">
+                  <div>
+                    <b style="font-size:15px">📅 Delivery Date: ${esc(d)}</b>
+                    ${isTodayDate ? '<span class="role-pill role-rider" style="margin-left:6px">Today</span>' : isTomorrowDate ? '<span class="role-pill role-kitchen" style="margin-left:6px">Tomorrow</span>' : ''}
+                  </div>
+                  <span style="font-weight:700;font-size:13px">${dOrders.length} order(s) · <span style="color:var(--ac)">${etb(dRev)}</span></span>
+                </div>
+
+                ${dOrders.map(o => {
+                  const st = o.status || 'confirmed';
+                  const cash = o.pay === 'cod' ? Math.round(o.total / (o.dates || []).length) : 0;
+
+                  return `
+                    <div class="card" style="border:1.5px solid var(--bd);padding:18px;margin-bottom:12px" data-order="${esc((o.id + ' ' + (o.phone || '') + ' ' + (o.customerName || '') + ' ' + (o.addr || '')).toLowerCase())}">
+                      <div class="row">
+                        <div style="display:flex;align-items:center;gap:10px">
+                          <b style="font-size:17px">#${esc(o.id)}</b>
+                          <span class="role-pill role-customer">${esc(o.slot)}</span>
+                          ${o.paid ? '<span class="role-pill role-rider">✓ Paid</span>' : o.pay === 'cod' ? '<span class="role-pill role-kitchen">💵 COD</span>' : '<span class="role-pill">Pending</span>'}
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <span style="font-weight:800;font-size:16px;color:var(--ac)">${etb(o.total)}</span>
+                          <span class="role-pill ${st === 'delivered' ? 'role-rider' : st === 'arrived' ? 'role-rider' : st === 'way' ? 'role-kitchen' : st === 'cancelled' ? 'role-admin' : 'role-admin'}" style="font-size:12px">
+                            ${st === 'delivered' ? '🎉 DELIVERED & RECEIVED' : st === 'arrived' ? '📍 ARRIVED / AWAITING RECEIPT' : st === 'way' ? '🛵 ON THE WAY' : st === 'cooking' ? '👩‍🍳 COOKING' : st === 'cancelled' ? '❌ CANCELLED' : 'CONFIRMED'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div style="font-size:15px;font-weight:800;margin:10px 0">
+                        ${(o.items || []).map(i => `${i.q}× ${esc(i.n)}`).join(', ')}
+                      </div>
+
+                      ${o.note ? `<div style="background:var(--warn-light);border:1px solid var(--warn);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;color:#92400e;margin-bottom:8px">📝 Kitchen Note: ${esc(o.note)}</div>` : ''}
+
+                      <div class="row" style="font-size:13px;padding:8px 0;border-top:1px solid var(--bd-light)">
+                        <div>📍 <b>${esc(o.addr)}</b> · 📞 <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> ${o.customerName ? `(${esc(o.customerName)})` : ''}</div>
+                        ${cash ? `<div style="font-weight:800;color:var(--ac)">Collect COD: ETB ${cash}</div>` : ''}
+                      </div>
+
+                      <!-- Rider Assignment & Status Workflow Controls -->
+                      <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd-light)">
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <label style="font-size:12px;font-weight:700;margin:0">Courier:
+                            <select style="margin:0;width:auto;padding:6px 10px;font-weight:700" onchange="assignRider('${esc(o.id)}', this.value)">
+                              <option value="">Unassigned</option>
+                              ${ridersList.map(r => `<option value="${esc(r.name)}" ${o.rider === r.name ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}
+                            </select>
+                          </label>
+                          ${o.rider ? `<span style="font-size:12px;font-weight:700;color:var(--ok)">🛵 ${esc(o.rider)}</span>` : ''}
+                        </div>
+
+                        <!-- Full Step Mechanism -->
+                        <div style="display:flex;gap:5px;flex-wrap:wrap">
+                          <button class="sec" style="padding:5px 9px;font-size:11px;${st === 'confirmed' ? 'background:var(--ac);color:#fff;border-color:var(--ac)' : ''}" onclick="updateOrderStatus('${esc(o.id)}', 'confirmed')">
+                            1. Confirmed
+                          </button>
+                          <button class="sec" style="padding:5px 9px;font-size:11px;${st === 'cooking' ? 'background:var(--warn);color:#fff;border-color:var(--warn)' : ''}" onclick="updateOrderStatus('${esc(o.id)}', 'cooking')">
+                            2. Cooking (Kitchen)
+                          </button>
+                          <button class="sec" style="padding:5px 9px;font-size:11px;${st === 'way' ? 'background:var(--ok);color:#fff;border-color:var(--ok)' : ''}" onclick="updateOrderStatus('${esc(o.id)}', 'way')">
+                            3. On the Way (Rider)
+                          </button>
+                          <button class="sec" style="padding:5px 9px;font-size:11px;${st === 'arrived' ? 'background:var(--purple);color:#fff;border-color:var(--purple)' : ''}" onclick="updateOrderStatus('${esc(o.id)}', 'arrived')">
+                            4. Arrived (Drop-off)
+                          </button>
+                          <button class="sec" style="padding:5px 9px;font-size:11px;${st === 'delivered' ? 'background:var(--ok);color:#fff;border-color:var(--ok)' : ''}" onclick="updateOrderStatus('${esc(o.id)}', 'delivered')">
+                            5. Delivered (Received)
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              `;
+            }).join('') : '<p class="mu" style="padding:20px;text-align:center">No orders found for this filter.</p>'}
+          </div>
+        </div>
+      `;
+
+      $('#adminContent').innerHTML = h;
+    }
+
+    function filterOrders(q) {
+      const v = (q || '').toLowerCase();
+      document.querySelectorAll('#ordersContainer [data-order]').forEach(el => {
+        el.style.display = el.dataset.order.includes(v) ? '' : 'none';
+      });
+    }
+
+    async function updateOrderStatus(orderId, status) {
+      try {
+        const r = await fetch(`/api/staff/orders/${orderId}`, {
+          method: 'PATCH',
+          headers: H(),
+          body: JSON.stringify({ status })
+        });
+        if (r.ok) {
+          toast(`✓ Order #${orderId} updated to ${status.toUpperCase()}!`);
+          const o = ordersData.find(x => x.id === orderId);
+          if (o) o.status = status;
+          renderOrdersTab();
+        } else {
+          toast('Failed to update status');
+        }
+      } catch (e) { toast('Error updating order'); }
+    }
+
+    async function assignRider(orderId, riderName) {
+      try {
+        const r = await fetch(`/api/staff/orders/${orderId}`, {
+          method: 'PATCH',
+          headers: H(),
+          body: JSON.stringify({ rider: riderName })
+        });
+        if (r.ok) {
+          toast(`✓ Assigned courier to #${orderId}`);
+          const o = ordersData.find(x => x.id === orderId);
+          if (o) o.rider = riderName;
+          renderOrdersTab();
+        } else {
+          toast('Failed to assign rider');
+        }
+      } catch (e) { toast('Error assigning rider'); }
+    }
+
+    // =========================================================================
+    // 2. MENU MANAGEMENT: MEALS, DRINKS, SNACKS & OTHERS CATEGORIES
+    // =========================================================================
+    function renderMenuTab() {
+      // Filter dishes
+      let list = dishesData;
+      if (menuCategoryFilter !== 'all') {
+        list = list.filter(d => (d.c || 'food') === menuCategoryFilter);
+      }
+      if (menuFastingFilter === 'fast') {
+        list = list.filter(d => !!d.f);
+      } else if (menuFastingFilter === 'non-fast') {
+        list = list.filter(d => !d.f);
+      }
+
+      let h = `
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>🍽️ Menu & Dish Management</h2>
+              <p class="mu" style="font-size:13px;margin-top:2px">Organized by Meals, Drinks, Snacks, and Others. Edit ingredients, prices, and fasting classifications.</p>
+            </div>
+            <button class="pri" onclick="openDishModal()">+ Add New Dish</button>
+          </div>
+
+          <!-- Category Selector Tabs: Meals, Drinks, Snacks, Others -->
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            ${[
+              ['all', '✨ All Categories (' + dishesData.length + ')'],
+              ['food', '🍛 Meals & Stews (' + dishesData.filter(d => (d.c || 'food') === 'food').length + ')'],
+              ['drink', '☕ Buna & Drinks (' + dishesData.filter(d => d.c === 'drink').length + ')'],
+              ['snack', '🥟 Snacks & Dabo (' + dishesData.filter(d => d.c === 'snack').length + ')'],
+              ['other', '✨ Others (' + dishesData.filter(d => d.c === 'other').length + ')']
+            ].map(([id, label]) => `
+              <button class="sec" style="border-radius:20px;font-size:12px;padding:6px 14px;${menuCategoryFilter === id ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="menuCategoryFilter='${id}';renderMenuTab()">${label}</button>
+            `).join('')}
+          </div>
+
+          <!-- Fasting vs Non-Fasting Filter -->
+          <div style="display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap">
+            <button class="sec" style="border-radius:14px;font-size:11px;padding:5px 12px;${menuFastingFilter === 'all' ? 'background:var(--ac);color:#fff;border-color:var(--ac)' : ''}" onclick="menuFastingFilter='all';renderMenuTab()">All Types</button>
+            <button class="sec" style="border-radius:14px;font-size:11px;padding:5px 12px;${menuFastingFilter === 'fast' ? 'background:var(--ok);color:#fff;border-color:var(--ok)' : ''}" onclick="menuFastingFilter='fast';renderMenuTab()">🌱 Fasting Only</button>
+            <button class="sec" style="border-radius:14px;font-size:11px;padding:5px 12px;${menuFastingFilter === 'non-fast' ? 'background:var(--ac);color:#fff;border-color:var(--ac)' : ''}" onclick="menuFastingFilter='non-fast';renderMenuTab()">🥩 Non-Fasting Only</button>
+            <input id="dishSearch" placeholder="Search by name, amharic, ingredients…" style="margin:0;flex:1;min-width:200px" oninput="filterAdminDishes(this.value)">
+          </div>
+
+          <div class="dish-grid-admin" id="adminDishGrid">
+            ${list.map(d => {
+              const isFasting = !!d.f;
+              const isSoldOut = !!d.so;
+              const catNames = { food: '🍛 Meal', drink: '☕ Drink', snack: '🥟 Snack', other: '✨ Other' };
+
+              return `
+                <div class="dish-card-admin ${isSoldOut ? 'sold-out' : ''}" data-d="${esc((d.n + ' ' + (d.a || '') + ' ' + (d.d || '')).toLowerCase())}">
+                  <div>
+                    ${d.img ? `<div style="height:110px;border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--cd-sub)"><img src="${esc(d.img)}" alt="${esc(d.n)}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.display='none'"></div>` : ''}
+                    <div class="row">
+                      <span style="font-size:28px">${d.e || '🍽️'}</span>
+                      <div style="text-align:right">
+                        <span class="role-pill ${isFasting ? 'role-rider' : 'role-kitchen'}">${isFasting ? '🌱 Fasting' : '🥩 Non-Fasting'}</span>
+                        <div style="font-size:18px;font-weight:800;color:var(--tx);margin-top:4px">${etb(d.p)}</div>
+                      </div>
+                    </div>
+
+                    <div style="margin-top:8px">
+                      <b style="font-size:16px">${esc(d.n)}</b>
+                      <div class="mu" style="font-family:'Noto Sans Ethiopic';font-weight:600;font-size:13px">${esc(d.a || '')}</div>
+                      <span class="role-pill role-customer" style="margin-top:4px;font-size:10px">${catNames[d.c] || '🍛 Meal'}</span>
+                    </div>
+
+                    <p class="mu" style="font-size:12px;margin:8px 0;line-height:1.45">
+                      ${esc(d.d || 'No ingredient details provided.')}
+                    </p>
+                  </div>
+
+                  <div style="padding-top:12px;border-top:1px solid var(--bd-light);margin-top:12px">
+                    <div class="row">
+                      <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer">
+                        <input type="checkbox" style="width:auto;margin:0" ${!isSoldOut ? 'checked' : ''} onchange="toggleDishAvailability(${d.id}, !this.checked)">
+                        <span>${!isSoldOut ? '✅ Active on Menu' : '❌ Sold Out'}</span>
+                      </label>
+                      <div style="display:flex;gap:6px">
+                        <button class="sec" style="padding:5px 9px;font-size:11px" onclick="openDishModal(${d.id})">✏️ Edit</button>
+                        <button class="sec" style="padding:5px 9px;font-size:11px;color:var(--ac)" onclick="deleteDish(${d.id})">🗑️</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      $('#adminContent').innerHTML = h;
+    }
+
+    function filterAdminDishes(q) {
+      const v = (q || '').toLowerCase();
+      document.querySelectorAll('#adminDishGrid .dish-card-admin').forEach(el => {
+        el.style.display = el.dataset.d.includes(v) ? 'flex' : 'none';
+      });
+    }
+
+    function openDishModal(dishId) {
+      const d = dishId ? dishesData.find(x => x.id === dishId) : null;
+      const isNew = !d;
+
+      $('#modalLayer').innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="row" style="margin-bottom:14px">
+              <h3>${isNew ? '✨ Add New Dish to Menu' : '✏️ Edit Dish & Ingredients'}</h3>
+              <button class="sec" style="padding:4px 10px;font-size:12px" onclick="closeModal()">✕</button>
+            </div>
+
+            <form onsubmit="event.preventDefault();saveDish(${dishId || 'null'}, this)">
+              <div class="row">
+                <div style="flex:1">
+                  <label style="font-size:12px;font-weight:700">Dish Name (English)
+                    <input name="n" value="${esc(d ? d.n : '')}" placeholder="e.g. Shiro Wot" required>
+                  </label>
+                </div>
+                <div style="flex:1">
+                  <label style="font-size:12px;font-weight:700">Dish Name (Amharic)
+                    <input name="a" value="${esc(d ? d.a : '')}" placeholder="e.g. ሽሮ ወጥ">
+                  </label>
+                </div>
+              </div>
+
+              <div class="row">
+                <div style="flex:1">
+                  <label style="font-size:12px;font-weight:700">Price (ETB)
+                    <input type="number" name="p" value="${d ? d.p : 150}" min="1" step="1" required>
+                  </label>
+                </div>
+                <div style="width:90px">
+                  <label style="font-size:12px;font-weight:700">Emoji Icon
+                    <input name="e" value="${esc(d ? d.e : '🥘')}" placeholder="🥘" required>
+                  </label>
+                </div>
+                <div style="flex:1">
+                  <label style="font-size:12px;font-weight:700">Category
+                    <select name="c">
+                      <option value="food" ${d && d.c === 'food' ? 'selected' : ''}>🍛 Meals & Stews</option>
+                      <option value="drink" ${d && d.c === 'drink' ? 'selected' : ''}>☕ Buna & Drinks</option>
+                      <option value="snack" ${d && d.c === 'snack' ? 'selected' : ''}>🥟 Snacks & Bread</option>
+                      <option value="other" ${d && d.c === 'other' ? 'selected' : ''}>✨ Others</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <label style="font-size:12px;font-weight:700;display:block;margin-top:6px">Dietary Classification:
+                <select name="f">
+                  <option value="1" ${d && d.f ? 'selected' : ''}>🌱 Fasting (የጾም - Vegan)</option>
+                  <option value="0" ${d && !d.f ? 'selected' : ''}>🥩 Non-Fasting (የፍስግ - Meat & Butter)</option>
+                </select>
+              </label>
+
+              <label style="font-size:12px;font-weight:700;display:block;margin-top:10px">Photo URL or Path (Optional):
+                <input name="img" value="${esc(d ? (d.img || '') : '')}" placeholder="/images/dishes/dish-1.jpg or https://...">
+              </label>
+
+              <label style="font-size:12px;font-weight:700;display:block;margin-top:10px">Ingredients & Kitchen Description:
+                <textarea name="d" rows="3" placeholder="List key ingredients, preparation method, and accompaniments...">${esc(d ? d.d : '')}</textarea>
+              </label>
+
+              <div style="display:flex;gap:10px;margin-top:16px">
+                <button class="pri" style="flex:1;padding:13px" type="submit">
+                  ${isNew ? 'Add Dish to Menu' : 'Save Changes'}
+                </button>
+                <button class="sec" type="button" onclick="closeModal()">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      $('#modalLayer').innerHTML = '';
+    }
+
+    async function saveDish(dishId, form) {
+      const payload = {
+        n: form.n.value.trim(),
+        a: form.a.value.trim() || form.n.value.trim(),
+        p: +form.p.value,
+        e: form.e.value.trim() || '🍽️',
+        c: form.c.value,
+        f: form.f.value === '1' ? 1 : 0,
+        d: form.d.value.trim(),
+        img: form.img.value.trim()
+      };
+
+      try {
+        if (dishId) {
+          const r = await fetch(`/api/admin/menu/${dishId}`, {
+            method: 'PATCH',
+            headers: H(),
+            body: JSON.stringify(payload)
+          });
+          if (r.ok) {
+            toast('✓ Dish updated successfully!');
+            closeModal();
+            boot();
+          } else {
+            toast('Failed to update dish');
+          }
+        } else {
+          const r = await fetch('/api/admin/menu', {
+            method: 'POST',
+            headers: H(),
+            body: JSON.stringify(payload)
+          });
+          if (r.ok) {
+            toast('✓ New dish added to menu!');
+            closeModal();
+            boot();
+          } else {
+            toast('Failed to create dish');
+          }
+        }
+      } catch (e) { toast('Error saving dish'); }
+    }
+
+    async function toggleDishAvailability(dishId, isSoldOut) {
+      try {
+        const r = await fetch(`/api/admin/menu/${dishId}`, {
+          method: 'PATCH',
+          headers: H(),
+          body: JSON.stringify({ so: isSoldOut ? 1 : 0 })
+        });
+        if (r.ok) {
+          toast(isSoldOut ? 'Marked as Sold Out' : 'Marked as Available on Menu');
+          const d = dishesData.find(x => x.id === dishId);
+          if (d) d.so = isSoldOut ? 1 : 0;
+          renderMenuTab();
+        } else {
+          toast('Failed to update availability');
+        }
+      } catch (e) { toast('Error toggling dish'); }
+    }
+
+    async function deleteDish(dishId) {
+      if (!confirm('Are you sure you want to delete this dish from the menu?')) return;
+      try {
+        const r = await fetch(`/api/admin/menu/${dishId}`, {
+          method: 'DELETE',
+          headers: H()
+        });
+        if (r.ok) {
+          toast('✓ Dish removed from menu');
+          dishesData = dishesData.filter(x => x.id !== dishId);
+          renderMenuTab();
+        } else {
+          toast('Failed to delete dish');
+        }
+      } catch (e) { toast('Error deleting dish'); }
+    }
+
+    // =========================================================================
+    // 3. USERS PAGE: STRICT ROLE CONFIRMATION DIALOG
+    // =========================================================================
+    function renderUsersTab() {
+      let h = `
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>👥 User Roles & Exclusive Access Control</h2>
+              <p class="mu" style="font-size:13px;margin-top:2px">Every registered user holds strictly ONE exclusive role. Changing a role requires confirmation.</p>
+            </div>
+            <span class="role-pill role-customer">${usersData.length} Users Registered</span>
+          </div>
+
+          <div style="margin:16px 0 12px">
+            <input id="userSearch" placeholder="Search user by name, phone, or username…" style="margin:0" oninput="filterUsers(this.value)">
+          </div>
+
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13px" id="usersTable">
+              <thead>
+                <tr style="text-align:left;border-bottom:1.5px solid var(--bd);color:var(--mu)">
+                  <th style="padding:10px 8px">Account</th>
+                  <th style="padding:10px 8px">Phone</th>
+                  <th style="padding:10px 8px">Current Role</th>
+                  <th style="padding:10px 8px;text-align:right">Assign Exclusive Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${usersData.map(u => `
+                  <tr style="border-bottom:1px solid var(--bd-light)" data-u="${esc((u.name + ' ' + u.username + ' ' + u.phone).toLowerCase())}">
+                    <td style="padding:12px 8px">
+                      <b>${esc(u.name)}</b>
+                      <div class="mu" style="font-size:11px">@${esc(u.username)}</div>
+                    </td>
+                    <td style="padding:12px 8px">${esc(u.phone)}</td>
+                    <td style="padding:12px 8px">
+                      <span class="role-pill role-${u.role}">${esc(u.role)}</span>
+                    </td>
+                    <td style="padding:12px 8px;text-align:right">
+                      <div style="display:inline-flex;gap:4px">
+                        <button class="sec" style="padding:5px 9px;font-size:11px;${u.role === 'customer' ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="confirmRoleChange(${u.id}, 'customer')">👤 Customer</button>
+                        <button class="sec" style="padding:5px 9px;font-size:11px;${u.role === 'kitchen' ? 'background:var(--warn);color:#fff;border-color:var(--warn)' : ''}" onclick="confirmRoleChange(${u.id}, 'kitchen')">🍳 Kitchen</button>
+                        <button class="sec" style="padding:5px 9px;font-size:11px;${u.role === 'rider' ? 'background:var(--ok);color:#fff;border-color:var(--ok)' : ''}" onclick="confirmRoleChange(${u.id}, 'rider')">🛵 Rider</button>
+                        <button class="sec" style="padding:5px 9px;font-size:11px;${u.role === 'admin' ? 'background:var(--purple);color:#fff;border-color:var(--purple)' : ''}" onclick="confirmRoleChange(${u.id}, 'admin')">👑 Admin</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      $('#adminContent').innerHTML = h;
+    }
+
+    function filterUsers(q) {
+      const v = (q || '').toLowerCase();
+      document.querySelectorAll('#usersTable tbody tr').forEach(tr => {
+        tr.style.display = tr.dataset.u.includes(v) ? '' : 'none';
+      });
+    }
+
+    // Role confirmation modal
+    function confirmRoleChange(userId, newRole) {
+      const u = usersData.find(x => x.id === userId);
+      if (!u) return;
+      if (u.role === newRole) return toast(`User is already ${newRole.toUpperCase()}`);
+
+      $('#modalLayer').innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <div style="text-align:center;margin-bottom:16px">
+              <div style="font-size:46px;margin-bottom:8px">⚠️</div>
+              <h3>Confirm User Role Change</h3>
+              <p class="mu" style="font-size:14px;margin-top:6px">
+                Are you sure you want to change the role of <b>${esc(u.name)}</b> (@${esc(u.username)}) from <span class="role-pill role-${u.role}">${u.role.toUpperCase()}</span> to <span class="role-pill role-${newRole}">${newRole.toUpperCase()}</span>?
+              </p>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:20px">
+              <button class="pri" style="flex:1;padding:12px" onclick="executeRoleChange(${userId}, '${newRole}')">
+                ✅ Yes, Change Role
+              </button>
+              <button class="sec" onclick="closeModal()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function executeRoleChange(userId, newRole) {
+      closeModal();
+      try {
+        const r = await fetch(`/api/admin/users/${userId}/role`, {
+          method: 'PATCH',
+          headers: H(),
+          body: JSON.stringify({ role: newRole })
+        });
+        if (r.ok) {
+          toast(`✓ User role updated to ${newRole.toUpperCase()}`);
+          const u = usersData.find(x => x.id === userId);
+          if (u) u.role = newRole;
+          renderUsersTab();
+        } else {
+          toast('Failed to update role');
+        }
+      } catch (e) { toast('Error updating role'); }
+    }
+
+    function exportOrdersCsv() {
+      const rows = [['Order ID', 'Customer', 'Phone', 'Dates', 'Slot', 'Items', 'Total (ETB)', 'Payment', 'Paid', 'Status', 'Rider', 'Address']];
+      ordersData.forEach(o => {
+        rows.push([
+          o.id,
+          o.customerName || '',
+          o.phone || '',
+          (o.dates || []).join('; '),
+          o.slot || '',
+          (o.items || []).map(i => `${i.q}x ${i.n}`).join('; '),
+          o.total,
+          o.pay,
+          o.paid ? 'Yes' : 'No',
+          o.status,
+          o.rider || '',
+          o.addr || ''
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `mesob-orders-${today}.csv`;
+      a.click();
+      toast('✓ Exported orders CSV');
+    }
+
+    async function refreshOrdersOnly() {
+      if (!token || $('#adminContent').style.display === 'none') return;
+      try {
+        const oRes = await fetch('/api/staff/orders', { headers: H() });
+        if (!oRes.ok) return;
+        ordersData = (await oRes.json()).orders || [];
+        if (currentTab === 'orders') {
+          const searchEl = $('#orderSearch');
+          const q = searchEl ? searchEl.value : '';
+          const hadFocus = searchEl && document.activeElement === searchEl;
+          renderOrdersTab();
+          if (q) {
+            const newSearch = $('#orderSearch');
+            if (newSearch) {
+              newSearch.value = q;
+              filterOrders(q);
+              if (hadFocus) { newSearch.focus(); newSearch.setSelectionRange(q.length, q.length); }
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    boot();
+    setInterval(refreshOrdersOnly, 5000);
+  </script>
+</body>
+</html>

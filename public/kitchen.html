@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mesob Lunch · Kitchen KDS Display & Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --cd: #ffffff;
+      --cd-sub: #f1f5f9;
+      --tx: #0f172a;
+      --tx-sub: #334155;
+      --mu: #64748b;
+      --ac: #ff462d;
+      --ac-light: #fff1ef;
+      --ac-hover: #e02e17;
+      --ac-glow: rgba(255, 70, 45, 0.28);
+      --ok: #10b981;
+      --ok-light: #ecfdf5;
+      --warn: #f59e0b;
+      --warn-light: #fef3c7;
+      --bd: #e2e8f0;
+      --bd-light: #f1f5f9;
+      --sh-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --sh-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --sh-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      color-scheme: light;
+      box-sizing: border-box;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090d16;
+        --cd: #131926;
+        --cd-sub: #1e2638;
+        --tx: #f8fafc;
+        --tx-sub: #cbd5e1;
+        --mu: #94a3b8;
+        --ac: #ff5740;
+        --ac-light: #2a1513;
+        --ac-hover: #ff462d;
+        --ac-glow: rgba(255, 87, 64, 0.35);
+        --ok: #34d399;
+        --ok-light: #062b1e;
+        --bd: #242f45;
+        --bd-light: #1a2334;
+        --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+        --sh-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: 'Plus Jakarta Sans', system-ui, 'Noto Sans Ethiopic', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 70px;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--bd);
+      background: var(--cd);
+      border-radius: var(--r-md);
+      padding: 9px 16px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    button:active { transform: scale(0.97); }
+    .pri { background: var(--ac); border-color: var(--ac); color: #fff; font-weight: 800; box-shadow: 0 4px 14px var(--ac-glow); }
+    .pri:hover { background: var(--ac-hover); }
+    .sec { background: var(--cd); border: 1.5px solid var(--bd); color: var(--tx); }
+    .sec:hover { border-color: var(--ac); background: var(--cd-sub); }
+    .ok-btn { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 800; }
+    .warn-btn { background: var(--warn); border-color: var(--warn); color: #fff; font-weight: 800; }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--bd);
+      border-radius: var(--r-md);
+      background: var(--cd);
+      color: var(--tx);
+      margin: 6px 0 12px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--ac); box-shadow: 0 0 0 3px var(--ac-glow); }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      background: color-mix(in srgb, var(--cd) 88%, transparent);
+      border-bottom: 1px solid var(--bd);
+      padding: 12px 20px;
+    }
+    .header-inner {
+      max-width: 1100px; margin: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-title { font-weight: 800; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+    .kitchen-pill {
+      background: #fffbeb; color: #d97706; border: 1px solid #fde68a;
+      padding: 3px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    main { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+    .card { background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-xl); padding: 22px; margin-bottom: 18px; box-shadow: var(--sh-sm); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .mu { color: var(--mu); }
+
+    .live-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--ok);
+      display: inline-block; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.15); } }
+
+    .slot-chip {
+      background: var(--cd-sub); border: 1px solid var(--bd);
+      padding: 4px 10px; border-radius: 18px; font-weight: 800; font-size: 12px;
+    }
+
+    .dish-tag-interactive {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--cd-sub); border: 1.5px solid var(--bd);
+      padding: 7px 14px; border-radius: 20px; margin: 4px 6px 4px 0; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .dish-tag-interactive:hover { border-color: var(--ac); transform: translateY(-2px); }
+    .dish-tag-interactive.on { background: var(--tx); color: var(--bg); border-color: var(--tx); }
+    .dish-tag-interactive b { font-size: 16px; color: var(--ac); }
+    .dish-tag-interactive.on b { color: #fff; }
+
+    .ticket-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 14px;
+    }
+    .ticket-card {
+      background: var(--cd); border: 2px solid var(--bd); border-radius: var(--r-lg);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.2s ease; box-shadow: var(--sh-sm);
+    }
+    .ticket-card.is-cooking {
+      border-color: var(--warn); background: color-mix(in srgb, var(--warn-light) 25%, var(--cd));
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.2);
+    }
+    .ticket-card.is-way {
+      border-color: var(--ok); background: color-mix(in srgb, var(--ok-light) 25%, var(--cd));
+    }
+
+    .dish-item-row {
+      display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--bd-light);
+    }
+    .dish-item-row label {
+      display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+
+    #toast {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 12px 24px; border-radius: 30px;
+      font-weight: 700; font-size: 14px; box-shadow: var(--sh-lg);
+      z-index: 200; display: none; text-align: center; max-width: 90%;
+    }
+
+    @media print {
+      header, .no-print, button, input { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .card, .ticket-card { box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header id="kitchenHeader" style="display:none">
+    <div class="header-inner">
+      <div class="brand-title">
+        <span>🍲 Mesob Kitchen</span>
+        <span class="kitchen-pill">CHEF KDS</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ok)">
+          <i class="live-dot"></i> Live Sync
+        </span>
+      </div>
+      <div class="nav-links">
+        <button class="sec no-print" id="soundBtn" onclick="toggleAudio()">🔔 Sound: On</button>
+        <button class="sec no-print" onclick="window.print()">🖨️ Print Sheet</button>
+        <button class="sec no-print" onclick="loadData()">↻ Refresh</button>
+        <a href="/admin" class="no-print"><button class="sec">👑 Admin</button></a>
+        <a href="/" class="no-print"><button class="sec">🍽️ Store</button></a>
+        <button class="sec no-print" style="color:var(--ac)" onclick="logout()">🚪 Exit</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Card -->
+    <div style="max-width:440px;margin:60px auto" class="card" id="loginCard">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:48px;margin-bottom:8px">🍳</div>
+        <h2>Kitchen KDS Login</h2>
+        <p class="mu" style="font-size:13px;margin-top:4px">Real-time prep sheet and cooking progress dashboard.</p>
+      </div>
+      <form onsubmit="event.preventDefault();doLogin(this.ident.value, this.pwd.value)">
+        <label style="font-size:13px;font-weight:700">Kitchen Username / Phone
+          <input name="ident" placeholder="Username or 09…" autocomplete="username" required autofocus>
+        </label>
+        <label style="font-size:13px;font-weight:700">Password
+          <input type="password" name="pwd" placeholder="••••••••" autocomplete="current-password" required>
+        </label>
+        <button class="pri" style="width:100%;padding:14px;font-size:15px;margin-top:4px" type="submit">Unlock Kitchen ➔</button>
+      </form>
+    </div>
+
+    <!-- Active Kitchen Container -->
+    <div id="kitchenContent" style="display:none"></div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const today = new Date().toLocaleDateString('sv', { timeZone: 'Africa/Addis_Ababa' });
+    const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString('sv', { timeZone: 'Africa/Addis_Ababa' });
+
+    let token = localStorage.getItem('ml_kitchen_token') || '';
+    let ordersList = [];
+    let filterStatus = 'all';
+    let filterSlot = 'all';
+    let filterDish = 'all';
+    let soundEnabled = true;
+    let prevOrdersCount = 0;
+
+    function toast(msg) {
+      const el = $('#toast'); el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.style.display = 'none', 3000);
+    }
+
+    const H = () => ({
+      ...(token ? { 'Authorization': 'Bearer ' + token } : {}),
+      'Content-Type': 'application/json'
+    });
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      $('#soundBtn').textContent = soundEnabled ? '🔔 Sound: On' : '🔕 Sound: Off';
+    }
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12); // A5
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (e) {}
+    }
+
+    async function doLogin(identifier, password) {
+      try {
+        const r = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const j = await r.json();
+        if (j.token && ['kitchen', 'admin'].includes(j.user?.role)) {
+          token = j.token;
+          localStorage.setItem('ml_kitchen_token', token);
+          toast(`✓ Welcome, Chef ${j.user.name}!`);
+          boot();
+        } else if (j.user && !['kitchen', 'admin'].includes(j.user.role)) {
+          toast('Account role is ' + j.user.role + '. Kitchen access required.');
+        } else {
+          toast(j.error || 'Invalid credentials');
+        }
+      } catch (e) { toast('Connection error'); }
+    }
+
+    function logout() {
+      token = '';
+      localStorage.removeItem('ml_kitchen_token');
+      location.reload();
+    }
+
+    async function boot() {
+      if (!token) {
+        $('#kitchenHeader').style.display = 'none';
+        $('#loginCard').style.display = 'block';
+        $('#kitchenContent').style.display = 'none';
+        return;
+      }
+
+      try {
+        const meRes = await fetch('/api/auth/me', { headers: H() });
+        if (!meRes.ok) throw new Error('Unauth');
+        const meData = await meRes.json();
+        if (!['kitchen', 'admin'].includes(meData.user?.role)) {
+          toast('Access restricted to Kitchen staff or Admin');
+          logout();
+          return;
+        }
+
+        $('#loginCard').style.display = 'none';
+        $('#kitchenHeader').style.display = 'block';
+        $('#kitchenContent').style.display = 'block';
+        loadData();
+      } catch (e) { logout(); }
+    }
+
+    async function loadData() {
+      if (!token) return;
+      try {
+        const r = await fetch('/api/staff/orders', { headers: H() });
+        if (!r.ok) { logout(); return; }
+        const j = await r.json();
+        const incomingOrders = j.orders || [];
+
+        // Check if new orders arrived to sound chime
+        if (incomingOrders.length > prevOrdersCount && prevOrdersCount > 0) {
+          playChime();
+          toast('🔔 New lunch order ticket received!');
+        }
+        prevOrdersCount = incomingOrders.length;
+        ordersList = incomingOrders;
+        renderKitchenUI();
+      } catch (e) { toast('Error updating tickets'); }
+    }
+
+    function renderKitchenUI() {
+      const ready = o => o.paid || o.pay === 'cod';
+      const tdAll = ordersList.filter(o => ready(o) && o.dates.includes(today) && !(o.skipped || []).includes(today));
+      const nx = ordersList.filter(o => ready(o) && o.dates.includes(tomorrow) && !(o.skipped || []).includes(tomorrow));
+
+      const sumItems = l => {
+        const map = {};
+        l.forEach(o => o.items.forEach(i => map[i.n] = (map[i.n] || 0) + i.q));
+        return map;
+      };
+
+      const tdSums = sumItems(tdAll);
+      const slots = ['11:30–12:00', '12:00–12:30', '12:30–13:00', '13:00–13:30'];
+
+      // Apply Interactive Filters
+      let filtered = tdAll;
+      if (filterStatus !== 'all') {
+        filtered = filtered.filter(o => o.status === filterStatus);
+      }
+      if (filterSlot !== 'all') {
+        filtered = filtered.filter(o => (o.slot || '12:00–12:30') === filterSlot);
+      }
+      if (filterDish !== 'all') {
+        filtered = filtered.filter(o => o.items.some(i => i.n === filterDish));
+      }
+
+      let h = `
+        <!-- Interactive Batch Summary Card -->
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>🔥 Live Cooking Aggregator (${today})</h2>
+              <p class="mu" style="font-size:13px;margin-top:2px">Tap any dish below to instantly filter tickets for that meal</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <span class="slot-chip" style="background:var(--ok-light);color:var(--ok)">${tdAll.length} Today</span>
+              <span class="slot-chip" style="background:var(--cd-sub)">${nx.length} Tomorrow</span>
+            </div>
+          </div>
+
+          <!-- Dish Filter Chips -->
+          <div style="margin-top:14px">
+            <span class="dish-tag-interactive ${filterDish === 'all' ? 'on' : ''}" onclick="filterDish='all';renderKitchenUI()">
+              All Dishes (${tdAll.length})
+            </span>
+            ${Object.entries(tdSums).map(([dish, q]) => `
+              <span class="dish-tag-interactive ${filterDish === dish ? 'on' : ''}" onclick="filterDish='${esc(dish)}';renderKitchenUI()">
+                <b>${q}×</b> ${esc(dish)}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Filter Bar: Slot Windows & Status -->
+        <div style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none">
+          <button class="sec" style="border-radius:20px;font-size:12px;padding:6px 14px;${filterSlot === 'all' ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="filterSlot='all';renderKitchenUI()">All Windows</button>
+          ${slots.map(s => `
+            <button class="sec" style="border-radius:20px;font-size:12px;padding:6px 14px;${filterSlot === s ? 'background:var(--tx);color:var(--bg)' : ''}" onclick="filterSlot='${s}';renderKitchenUI()">${s} (${tdAll.filter(o => o.slot === s).length})</button>
+          `).join('')}
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+          ${[
+            ['all', 'All Tickets (' + tdAll.length + ')'],
+            ['confirmed', '⏳ Waiting in Queue (' + tdAll.filter(o => o.status === 'confirmed').length + ')'],
+            ['cooking', '👩‍🍳 Currently Cooking (' + tdAll.filter(o => o.status === 'cooking').length + ')'],
+            ['way', '✅ Ready / Dispatched (' + tdAll.filter(o => o.status === 'way' || o.status === 'delivered').length + ')']
+          ].map(([id, label]) => `
+            <button class="sec" style="border-radius:14px;font-size:11px;padding:5px 12px;${filterStatus === id ? 'background:var(--ac);color:#fff;border-color:var(--ac)' : ''}" onclick="filterStatus='${id}';renderKitchenUI()">${label}</button>
+          `).join('')}
+        </div>
+
+        <!-- Interactive Ticket Grid -->
+        <div class="ticket-grid">
+          ${filtered.length ? filtered.sort((a, b) => String(a.slot).localeCompare(b.slot)).map(o => {
+            const st = o.status || 'confirmed';
+            const isCook = st === 'cooking';
+            const isWay = st === 'way' || st === 'delivered';
+
+            return `
+              <div class="ticket-card ${isCook ? 'is-cooking' : ''} ${isWay ? 'is-way' : ''}">
+                <div>
+                  <div class="row">
+                    <b style="font-size:18px">#${esc(o.id)}</b>
+                    <span class="slot-chip" style="background:var(--ac-light);color:var(--ac)">${esc(o.slot)}</span>
+                  </div>
+
+                  <div style="margin:12px 0 10px">
+                    ${o.items.map((i, idx) => `
+                      <div class="dish-item-row">
+                        <label>
+                          <input type="checkbox" style="width:auto;margin:0">
+                          <span><b>${i.q}×</b> ${esc(i.n)}</span>
+                        </label>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  ${o.note ? `
+                    <div style="background:var(--warn-light);border:1px solid var(--warn);padding:8px 12px;border-radius:10px;color:#92400e;font-size:12px;font-weight:700;margin:8px 0">
+                      📝 Customer Request: ${esc(o.note)}
+                    </div>
+                  ` : ''}
+
+                  <div class="mu" style="font-size:12px;margin-top:6px">📍 ${esc(o.addr)}</div>
+                  ${o.rider ? `<div style="font-size:12px;font-weight:700;color:var(--ok);margin-top:2px">🛵 Courier: ${esc(o.rider)}</div>` : ''}
+                </div>
+
+                <!-- Interactive Cook Progress Buttons -->
+                <div class="no-print" style="display:flex;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--bd-light)">
+                  <button class="${isCook ? 'warn-btn' : 'sec'}" style="flex:1;padding:10px 8px;font-size:12px" onclick="setOrderStatus('${esc(o.id)}', 'cooking')">
+                    ${isCook ? '👩‍🍳 Cooking Now…' : 'Start Cooking'}
+                  </button>
+                  <button class="${isWay ? 'ok-btn' : 'sec'}" style="flex:1;padding:10px 8px;font-size:12px" onclick="setOrderStatus('${esc(o.id)}', 'way')">
+                    ${isWay ? '✓ Ready for Dispatch' : 'Ready for Courier'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('') : '<p class="mu" style="grid-column:1/-1;text-align:center;padding:30px">No matching tickets in this view.</p>'}
+        </div>
+      `;
+
+      $('#kitchenContent').innerHTML = h;
+    }
+
+    async function setOrderStatus(id, status) {
+      try {
+        const r = await fetch('/api/staff/orders/' + id, {
+          method: 'PATCH',
+          headers: H(),
+          body: JSON.stringify({ status })
+        });
+        if (r.ok) {
+          toast(`✓ Ticket #${id} marked as ${status.toUpperCase()}!`);
+          const o = ordersList.find(x => x.id === id);
+          if (o) o.status = status;
+          renderKitchenUI();
+        } else {
+          toast('Could not update status');
+        }
+      } catch (e) { toast('Error updating ticket'); }
+    }
+
+    boot();
+    setInterval(() => {
+      if (token && $('#kitchenContent').style.display !== 'none') loadData();
+    }, 5000);
+  </script>
+</body>
+</html>

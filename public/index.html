@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mesob Lunch · መሶብ ምሳ · Office Lunch Delivery</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --cd: #ffffff;
+      --cd-sub: #f1f5f9;
+      --tx: #0f172a;
+      --tx-sub: #334155;
+      --mu: #64748b;
+      --ac: #ff462d;
+      --ac-light: #fff1ef;
+      --ac-hover: #e02e17;
+      --ac-glow: rgba(255, 70, 45, 0.28);
+      --ok: #10b981;
+      --ok-light: #ecfdf5;
+      --bd: #e2e8f0;
+      --bd-light: #f1f5f9;
+      --sh-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --sh-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --sh-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+      --sh-glow: 0 8px 24px -4px var(--ac-glow);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      color-scheme: light;
+      box-sizing: border-box;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090d16;
+        --cd: #131926;
+        --cd-sub: #1e2638;
+        --tx: #f8fafc;
+        --tx-sub: #cbd5e1;
+        --mu: #94a3b8;
+        --ac: #ff5740;
+        --ac-light: #2a1513;
+        --ac-hover: #ff462d;
+        --ac-glow: rgba(255, 87, 64, 0.35);
+        --ok: #34d399;
+        --ok-light: #062b1e;
+        --bd: #242f45;
+        --bd-light: #1a2334;
+        --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+        --sh-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+        --sh-lg: 0 24px 50px rgba(0, 0, 0, 0.7);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: 'Plus Jakarta Sans', system-ui, 'Noto Sans Ethiopic', -apple-system, sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--bd);
+      background: var(--cd);
+      border-radius: var(--r-md);
+      padding: 10px 18px;
+      font-weight: 700;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    button:active { transform: scale(0.97); }
+    .pri {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: var(--sh-glow);
+    }
+    .pri:hover { background: var(--ac-hover); border-color: var(--ac-hover); }
+    .sec { background: var(--cd); border: 1.5px solid var(--bd); color: var(--tx); }
+    .sec:hover { border-color: var(--ac); background: var(--cd-sub); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--bd);
+      border-radius: var(--r-md);
+      background: var(--cd);
+      color: var(--tx);
+      margin: 6px 0 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ac);
+      box-shadow: 0 0 0 3px var(--ac-glow);
+    }
+
+    /* Top Sticky Navigation Bar */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      background: color-mix(in srgb, var(--cd) 88%, transparent);
+      border-bottom: 1px solid var(--bd);
+      padding: 12px 20px;
+    }
+    .header-inner {
+      max-width: 1040px; margin: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .brand-logo-wrap {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, #ff462d 0%, #ff8038 100%);
+      display: grid; place-items: center; font-size: 24px;
+      box-shadow: 0 4px 14px rgba(255, 70, 45, 0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
+    .loc-pill {
+      font-size: 12px; font-weight: 700; color: var(--tx); background: var(--cd-sub);
+      border: 1px solid var(--bd); padding: 6px 14px; border-radius: 20px;
+      display: flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.15s;
+    }
+    .loc-pill:hover { border-color: var(--ac); }
+    .h-actions { display: flex; align-items: center; gap: 8px; }
+
+    main { max-width: 1040px; margin: auto; padding: 20px; padding-bottom: 140px; }
+
+    /* Story Bubbles */
+    .story-scroll {
+      display: flex; gap: 16px; overflow-x: auto; padding: 6px 2px 16px; margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .story-scroll::-webkit-scrollbar { display: none; }
+    .story-bubble {
+      display: flex; flex-direction: column; align-items: center; gap: 7px; flex-shrink: 0; cursor: pointer; text-decoration: none;
+    }
+    .story-ring {
+      width: 66px; height: 66px; border-radius: 50%;
+      background: linear-gradient(135deg, #ff462d 0%, #f59e0b 100%);
+      padding: 2.5px; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s;
+    }
+    .story-ring:hover { transform: scale(1.08); box-shadow: 0 8px 20px rgba(255, 70, 45, 0.3); }
+    .story-inner {
+      width: 100%; height: 100%; border-radius: 50%; background: var(--cd);
+      display: grid; place-items: center; font-size: 28px;
+    }
+    .story-label { font-size: 11px; font-weight: 700; color: var(--tx-sub); max-width: 76px; text-align: center; line-height: 1.25; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: var(--r-xl);
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--sh-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: '🍲'; position: absolute; right: -25px; bottom: -35px; font-size: 160px; opacity: 0.12; pointer-events: none;
+    }
+    .hero-banner h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .hero-banner p { font-size: 14px; color: #cbd5e1; max-width: 520px; line-height: 1.5; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 70, 45, 0.25);
+      border: 1px solid rgba(255, 70, 45, 0.45); color: #ff8066; padding: 4px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 10px;
+    }
+
+    /* Fasting Alert Banner */
+    .fasting-banner {
+      background: var(--ok-light); border: 1.5px solid var(--ok); border-radius: var(--r-lg);
+      padding: 16px 20px; margin-bottom: 22px; display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.12);
+    }
+
+    /* Category & Filter Pills */
+    .cat-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex-shrink: 0; padding: 9px 18px; border-radius: 30px; border: 1.5px solid var(--bd);
+      background: var(--cd); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .cat-pill:hover { border-color: var(--ac); }
+    .cat-pill.on { background: var(--tx); border-color: var(--tx); color: var(--bg); box-shadow: var(--sh-sm); }
+
+    /* Instant Search */
+    .search-wrap { position: relative; margin-bottom: 20px; }
+    .search-wrap input { padding-left: 46px; margin: 0; border-radius: 30px; font-weight: 500; font-size: 14px; }
+    .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 17px; opacity: 0.55; pointer-events: none; }
+
+    /* Dish Cards Grid */
+    .dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .dish-card {
+      background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-xl);
+      padding: 0; overflow: hidden; box-shadow: var(--sh-sm); transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s;
+      display: flex; flex-direction: column; justify-content: space-between; position: relative; cursor: pointer;
+    }
+    .dish-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); border-color: color-mix(in srgb, var(--ac) 45%, var(--bd)); }
+    .dish-photo-wrap {
+      position: relative; width: 100%; height: 178px; overflow: hidden;
+      background: linear-gradient(135deg, var(--cd-sub) 0%, color-mix(in srgb, var(--ac) 12%, var(--cd-sub)) 100%);
+      display: grid; place-items: center;
+    }
+    .dish-photo {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dish-card:hover .dish-photo { transform: scale(1.06); }
+    .dish-photo-fallback { font-size: 56px; display: none; }
+    .dish-photo-badge {
+      position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 800; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .dish-photo-badge.fast { background: rgba(16, 185, 129, 0.9); color: #fff; }
+    .dish-photo-badge.non-fast { background: rgba(255, 70, 45, 0.92); color: #fff; }
+    .dish-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .dish-meta { flex: 1; margin-bottom: 12px; }
+    .dish-name { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; margin-bottom: 2px; }
+    .dish-am { font-size: 13px; color: var(--mu); font-family: 'Noto Sans Ethiopic', sans-serif; margin-bottom: 6px; font-weight: 600; }
+    .dish-desc { font-size: 12px; color: var(--mu); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    
+    .dish-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; display: inline-block; margin-top: 6px; }
+    .dish-badge.fast { background: var(--ok-light); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .dish-badge.non-fast { background: color-mix(in srgb, var(--ac) 14%, var(--cd)); color: var(--ac); border: 1px solid rgba(255, 70, 45, 0.3); }
+
+    .dish-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--bd-light); }
+    .dish-price { font-weight: 800; font-size: 18px; color: var(--tx); letter-spacing: -0.3px; }
+
+    .combo-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; margin-bottom: 18px; scrollbar-width: none; }
+    .combo-strip::-webkit-scrollbar { display: none; }
+    .combo-card {
+      flex-shrink: 0; min-width: 245px; max-width: 270px; background: var(--cd); border: 1.5px solid var(--bd);
+      border-radius: var(--r-lg); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: all 0.18s ease; box-shadow: var(--sh-sm);
+    }
+    .combo-card:hover { border-color: var(--ac); transform: translateY(-2px); box-shadow: var(--sh-md); }
+
+    /* Quantity Steppers */
+    .btn-stepper { display: flex; align-items: center; gap: 6px; background: var(--ac-light); border-radius: 30px; padding: 3px; border: 1px solid color-mix(in srgb, var(--ac) 25%, transparent); }
+    .btn-stepper button { width: 32px; height: 32px; border-radius: 50%; padding: 0; display: grid; place-items: center; font-size: 16px; font-weight: 800; border: none; background: var(--ac); color: #fff; }
+    .btn-stepper button:hover { background: var(--ac-hover); }
+    .btn-stepper span { min-width: 26px; text-align: center; font-weight: 800; font-size: 14px; color: var(--ac); }
+    .btn-add { background: var(--ac); color: #fff; border: none; border-radius: 30px; padding: 9px 20px; font-weight: 800; font-size: 13px; box-shadow: var(--sh-glow); }
+
+    /* Sticky Floating Cart */
+    .cart-float {
+      position: fixed; left: 16px; right: 16px; bottom: 82px; z-index: 40;
+      max-width: 540px; margin: auto; animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .cart-float-btn {
+      width: 100%; border-radius: 34px; background: var(--tx); color: var(--bg); border: none;
+      padding: 16px 24px; font-weight: 800; font-size: 15px; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Bottom Navigation Bar */
+    nav.bottom-bar {
+      position: fixed; left: 16px; right: 16px; bottom: 12px; z-index: 45;
+      max-width: 520px; margin: auto;
+      backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      background: color-mix(in srgb, var(--cd) 92%, transparent);
+      border: 1px solid var(--bd); border-radius: 38px;
+      display: flex; padding: 6px;
+      box-shadow: var(--sh-lg);
+    }
+    nav.bottom-bar button {
+      flex: 1; border: 0; border-radius: 30px; padding: 9px 4px; background: none; font-size: 11px;
+      font-weight: 700; color: var(--mu); display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    nav.bottom-bar button.on { background: var(--tx); color: var(--bg); box-shadow: var(--sh-sm); }
+    nav.bottom-bar button .ic { font-size: 18px; line-height: 1; }
+
+    /* General Containers */
+    .card { background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-xl); padding: 24px; margin-bottom: 18px; box-shadow: var(--sh-sm); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mu { color: var(--mu); }
+
+    /* Modals & Dialogs */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-xl);
+      max-width: 520px; width: 100%; padding: 28px; box-shadow: var(--sh-lg);
+      max-height: 92vh; overflow-y: auto;
+    }
+
+    .auth-tabs {
+      display: flex; background: var(--cd-sub); border-radius: 30px; padding: 4px; margin-bottom: 20px;
+    }
+    .auth-tab-btn {
+      flex: 1; border: none; background: none; font-size: 13px; font-weight: 800; color: var(--mu);
+      padding: 10px; border-radius: 26px; transition: all 0.2s;
+    }
+    .auth-tab-btn.on { background: var(--cd); color: var(--tx); box-shadow: var(--sh-sm); }
+
+    .test-persona-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;
+    }
+    .test-persona-card {
+      padding: 12px 14px; border-radius: var(--r-md); background: var(--cd-sub); border: 1.5px solid var(--bd);
+      text-align: left; cursor: pointer; transition: all 0.16s;
+    }
+    .test-persona-card:hover { border-color: var(--ac); transform: translateY(-2px); }
+
+    #toast {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 12px 24px; border-radius: 30px;
+      font-weight: 700; font-size: 14px; box-shadow: var(--sh-lg);
+      z-index: 200; display: none; text-align: center; max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header id="appHeader" style="display:none">
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-logo-wrap">🍲</div>
+        <div>
+          <div class="brand-title">Mesob Lunch</div>
+        </div>
+      </div>
+      <div class="loc-pill" onclick="triggerGps()">
+        <span>📍</span>
+        <span id="headerLocText">Bole Medhanialem</span>
+        <span style="opacity:0.6;font-size:10px">▾</span>
+      </div>
+      <div class="h-actions" id="headerAuthArea"></div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="appMain"></main>
+
+  <!-- Bottom Navigation Bar (Shown only when logged in as Customer) -->
+  <nav class="bottom-bar" id="bottomNav" style="display:none"></nav>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <!-- Dynamic Modal Layer -->
+  <div id="modalLayer"></div>
+
+  <script>
+    let DISHES = [
+      { id: 1, n: 'Shiro Wot', a: 'ሽሮ ወጥ', p: 120, f: 1, e: '🥘', c: 'food', d: 'Slow-simmered spiced chickpea stew cooked in clay pot with fresh injera' },
+      { id: 2, n: 'Misir Wot', a: 'ምስር ወጥ', p: 110, f: 1, e: '🍛', c: 'food', d: 'Rich red lentil stew infused with fragrant berbere and garlic' },
+      { id: 3, n: 'Beyaynetu (Fasting Platter)', a: 'የጾም በያይነቱ', p: 180, f: 1, e: '🍽️', c: 'food', d: 'Royal colorful platter: Shiro, Misir, Gomen, Atkilt, Fosolia, and Dinich' },
+      { id: 4, n: 'Firfir', a: 'ፍርፍር', p: 150, f: 1, e: '🥣', c: 'food', d: 'Teff injera shredded and tossed in savory caramelized berbere sauce' },
+      { id: 5, n: 'Pasta with Tomato Sauce', a: 'ፓስታ በቲማቲም', p: 140, f: 1, e: '🍝', c: 'food', d: 'Italian-Ethiopian al dente pasta sautéed with basil, garlic & tomato sauce' },
+      { id: 6, n: 'Doro Wot', a: 'ዶሮ ወጥ', p: 320, f: 0, e: '🍗', c: 'food', d: 'Traditional slow-braised festive chicken with hard-boiled egg & niter kibbeh' },
+      { id: 7, n: 'Key Wot', a: 'ቀይ ወጥ', p: 290, f: 0, e: '🍖', c: 'food', d: 'Prime tender beef morsels simmered in rich spicy berbere gravy' },
+      { id: 8, n: 'Beef Tibs', a: 'የበሬ ጥብስ', p: 280, f: 0, e: '🥩', c: 'food', d: 'Pan-seared tender beef cubes tossed with red onions, jalapeño & rosemary' },
+      { id: 9, n: 'Special Kitfo', a: 'ክትፎ', p: 300, f: 0, e: '🥗', c: 'food', d: 'Finely minced lean beef seasoned with mitmita, cardamom, and spiced butter' },
+      { id: 10, n: 'Ethiopian Buna (Coffee)', a: 'ቡና', p: 30, f: 1, e: '☕', c: 'drink', d: 'Clay pot Jebena single-origin freshly roasted black coffee ceremony' },
+      { id: 11, n: 'Spris Fruit Juice', a: 'ስፕሪስ ጁስ', p: 60, f: 1, e: '🥤', c: 'drink', d: 'Triple layered freshly pressed avocado, mango, and sweet papaya' },
+      { id: 12, n: 'Fresh Orange Juice', a: 'የብርቱካን ጁስ', p: 50, f: 1, e: '🍊', c: 'drink', d: 'Pure cold-pressed highland oranges without added sugar' },
+      { id: 13, n: 'Spiced Tea (Shai)', a: 'ሻይ', p: 20, f: 1, e: '🍵', c: 'drink', d: 'Black tea infused with cardamom seeds, cinnamon bark, and cloves' },
+      { id: 14, n: 'Bottled Spring Water', a: 'ውሃ', p: 15, f: 1, e: '💧', c: 'drink', d: 'Highland pure mineral spring water 500ml' },
+      { id: 15, n: 'Cold Soft Drink', a: 'ለስላሳ መጠጥ', p: 35, f: 1, e: '🥤', c: 'drink', d: 'Chilled bottle Coca-Cola, Fanta, Sprite or Mirinda' },
+      { id: 16, n: 'Lentil Sambusa (2pcs)', a: 'የምስር ሳምቡሳ', p: 25, f: 1, e: '🥟', c: 'snack', d: 'Golden crispy pastry triangles stuffed with spicy green lentils & chili' },
+      { id: 17, n: 'Meat Sambusa (2pcs)', a: 'የሥጋ ሳምቡሳ', p: 35, f: 0, e: '🥟', c: 'snack', d: 'Crispy fried triangles filled with seasoned lean minced beef & garlic' },
+      { id: 18, n: 'Traditional Dabo Bread', a: 'ዳቦ', p: 20, f: 1, e: '🍞', c: 'snack', d: 'Freshly baked hearth bread loaf made with warm Ethiopian spices' },
+      { id: 19, n: 'Crunchy Kolo', a: 'ቆሎ', p: 30, f: 1, e: '🌰', c: 'snack', d: 'Roasted whole barley kernels tossed with sesame and sunflower seeds' },
+      { id: 20, n: 'Sweet Bombolino', a: 'ቦምቦሊኖ', p: 25, f: 1, e: '🍩', c: 'snack', d: 'Fluffy warm doughnut tossed in powdered cinnamon sugar' }
+    ];
+
+    const LANDMARKS = [
+      { name: 'Bole Medhanialem / Edna Mall', a: 'ቦሌ መድኃኔዓለም / ኤድና ሞል', lat: 8.9986, lng: 38.7865 },
+      { name: 'Kazanchis (ECA / Elilly)', a: 'ካዛንቺስ (ኢሲኤ / ኤሊሊ)', lat: 9.0183, lng: 38.7667 },
+      { name: 'Dembel City Center / Olompia', a: 'ደምበል ከተማ ማዕከል / ኦሎምፒያ', lat: 9.0062, lng: 38.7681 },
+      { name: 'Morning Star Mall / Bole Brass', a: 'ሞርኒንግ ስታር ቦሌ', lat: 8.9912, lng: 38.7844 },
+      { name: 'Nani Building / Stadium', a: 'ናኒ ሕንፃ / እስቴዲየም', lat: 9.0135, lng: 38.7562 },
+      { name: 'Commercial Bank HQ / Churchill', a: 'ንግድ ባንክ ዋና መ/ቤት / ቸርችል', lat: 9.0205, lng: 38.7525 },
+      { name: 'Mexico Square / Genete Hotel', a: 'ሜክሲኮ አደባባይ / ገነት ሆቴል', lat: 9.0105, lng: 38.7445 },
+      { name: 'Sarbet / Adams Pavilion', a: 'ሳርቤት / አዳምስ ፓቪሊዮን', lat: 8.9975, lng: 38.7365 },
+      { name: 'Megenagna / Zefmesh Mall', a: 'መገናኛ / ዘፍመሽ ሞል', lat: 9.0210, lng: 38.8020 },
+      { name: 'CMC Michael / ALT Building', a: 'ሲኤምሲ ሚካኤል', lat: 9.0260, lng: 38.8350 },
+      { name: 'Piassa / Arada / Municipality', a: 'ፒያሳ / አራዳ / ማዘጋጃ', lat: 9.0345, lng: 38.7520 },
+      { name: 'Gotera / Nations & Nationalities', a: 'ጎተራ', lat: 8.9835, lng: 38.7540 }
+    ];
+
+    const KITCHEN = { lat: 9.0108, lng: 38.7613 };
+    const RADIUS_KM = 15;
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const tm = new Date(); tm.setDate(tm.getDate() + 1);
+    const etb = n => 'ETB ' + Math.round(n).toLocaleString('en-US');
+
+    let S = {
+      user: null,
+      token: localStorage.getItem('ml_token') || null,
+      authTab: 'login',
+      authLoading: false,
+      custTab: location.hash === '#orders' ? 'orders' : 'menu',
+      c: 'all',
+      f: 'all',
+      cart: {},
+      plan: 'once',
+      nd: 5,
+      start: fmt(tm),
+      sun: true,
+      fastingSmart: true,
+      slot: '12:00–12:30',
+      addr: 'Bole Medhanialem / Edna Mall',
+      phone: '',
+      lat: 8.9986,
+      lng: 38.7865,
+      link: '',
+      pay: 'tb',
+      lang: 'en',
+      orders: [],
+      myOrders: [],
+      locModal: null,
+      detailModal: null,
+      note: '',
+      promo: '',
+      tip: 0
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('ml_app_state') || '{}');
+      Object.assign(S, saved);
+      if (location.hash === '#orders') S.custTab = 'orders';
+    } catch (e) {}
+
+    const save = () => {
+      try {
+        const { cart, lang, addr, phone, lat, lng, fastingSmart } = S;
+        localStorage.setItem('ml_app_state', JSON.stringify({ cart, lang, addr, phone, lat, lng, fastingSmart }));
+        if (S.token) localStorage.setItem('ml_token', S.token);
+        else localStorage.removeItem('ml_token');
+      } catch (e) {}
+    };
+
+    function toast(msg) {
+      const el = $('#toast'); el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.style.display = 'none', 3200);
+    }
+
+    const tg = window.Telegram?.WebApp;
+    function haptic(type = 'light') {
+      try {
+        if (tg?.HapticFeedback) {
+          if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+          else tg.HapticFeedback.impactOccurred(type);
+        } else if (navigator.vibrate) navigator.vibrate(type === 'heavy' ? 35 : 14);
+      } catch (e) {}
+    }
+
+    const km = (a, b, c, d) => {
+      const r = x => (x * Math.PI) / 180;
+      const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+      return 12742 * Math.asin(Math.sqrt(h));
+    };
+
+    function nearestLandmark(lat, lng) {
+      let best = LANDMARKS[0], minD = Infinity;
+      for (const lm of LANDMARKS) {
+        const d = km(lat, lng, lm.lat, lm.lng);
+        if (d < minD) { minD = d; best = lm; }
+      }
+      return { landmark: best, distKm: minD };
+    }
+
+    const PR = { LUNCH10: 0.1, ADDIS5: 0.05, MESOB15: 0.15 };
+    function calc() {
+      const items = DISHES.filter(d => S.cart[d.id]).map(d => ({ ...d, q: S.cart[d.id] }));
+      const per = items.reduce((s, i) => s + i.p * i.q, 0);
+      const n = S.plan == 'once' ? 1 : S.plan == 'week' ? 5 : S.plan == 'month' ? 22 : Math.max(1, Math.min(60, +S.nd || 1));
+      let r = [], d = new Date(S.start + 'T00:00');
+      if (isNaN(d)) { d = new Date(tm); S.start = fmt(tm); }
+      while (r.length < n) {
+        if (S.plan == 'once' || !S.sun || d.getDay() != 0) r.push(fmt(d));
+        d.setDate(d.getDate() + 1);
+      }
+      const disc = n >= 20 ? 0.1 : n >= 5 ? 0.05 : 0;
+      const pr = PR[(S.promo || '').trim().toUpperCase()] || 0;
+      const sub = per * n;
+      const off = Math.round(sub * disc);
+      const off2 = Math.round(sub * pr);
+      const fee = (n == 1 ? 30 : 20) * n;
+      const tip = (+S.tip || 0) * n;
+      return { items, per, n, dates: r, disc, off, off2, pr, tip, fee, sub, total: sub - off - off2 + fee + tip };
+    }
+
+    const nm = d => S.lang === 'am' ? (d.a || d.n) : d.n;
+
+    // ---------- Auth: Single Universal Sign In / Registration ----------
+    async function checkAuth() {
+      if (!S.token) {
+        S.user = null;
+        render();
+        return;
+      }
+      try {
+        const r = await fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + S.token } });
+        if (r.ok) {
+          const j = await r.json();
+          S.user = j.user;
+          if (S.user?.phone && !S.phone) S.phone = S.user.phone;
+          fetchMyOrders();
+        } else {
+          S.token = null; S.user = null; save();
+        }
+      } catch (e) {
+        S.token = null; S.user = null; save();
+      }
+      render();
+    }
+
+    async function loginUser(identifier, password) {
+      if (!identifier || !password) return toast('Please enter username/phone and password');
+      S.authLoading = true; render();
+      try {
+        const r = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const j = await r.json();
+        S.authLoading = false;
+        if (j.token) {
+          S.token = j.token;
+          S.user = j.user;
+          save();
+          haptic('success');
+
+          // Automatic role routing: admin to /admin, rider to /rider, kitchen to /kitchen!
+          if (j.user.role === 'admin') {
+            localStorage.setItem('ml_admin_token', j.token);
+            location.href = '/admin';
+            return;
+          } else if (j.user.role === 'rider') {
+            localStorage.setItem('ml_rider_token', j.token);
+            location.href = '/rider';
+            return;
+          } else if (j.user.role === 'kitchen') {
+            localStorage.setItem('ml_kitchen_token', j.token);
+            location.href = '/kitchen';
+            return;
+          }
+
+          toast(`✓ Welcome back, ${j.user.name}!`);
+          if (j.user.phone) S.phone = j.user.phone;
+          fetchMyOrders();
+          render();
+        } else {
+          toast(j.error || 'Invalid credentials');
+          render();
+        }
+      } catch (e) {
+        S.authLoading = false;
+        toast('Connection error');
+        render();
+      }
+    }
+
+    async function registerUser(name, phone, username, password) {
+      if (!name || !phone || !username || !password) return toast('Please fill all registration fields');
+      S.authLoading = true; render();
+      try {
+        const r = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, username, password })
+        });
+        const j = await r.json();
+        S.authLoading = false;
+        if (j.token) {
+          S.token = j.token;
+          S.user = j.user;
+          if (j.user.phone) S.phone = j.user.phone;
+          save();
+          haptic('success');
+          toast(`🎉 Account created! Welcome, ${j.user.name}. You can order your lunch!`);
+          render();
+        } else {
+          toast(j.error || 'Registration failed');
+          render();
+        }
+      } catch (e) {
+        S.authLoading = false;
+        toast('Connection error');
+        render();
+      }
+    }
+
+    async function logoutUser() {
+      try {
+        if (S.token) await fetch('/api/auth/logout', { method: 'POST', headers: { 'Authorization': 'Bearer ' + S.token } });
+      } catch (e) {}
+      S.token = null; S.user = null;
+      save();
+      toast('Signed out');
+      render();
+    }
+
+    function toggleLang() {
+      S.lang = S.lang === 'en' ? 'am' : 'en';
+      save();
+      render();
+    }
+
+    function goHome() {
+      S.custTab = 'menu';
+      render();
+    }
+
+    async function fetchMyOrders() {
+      if (!S.token) return;
+      try {
+        const r = await fetch('/api/my-orders', { headers: { 'Authorization': 'Bearer ' + S.token } });
+        if (r.ok) {
+          const j = await r.json();
+          S.myOrders = j.orders || [];
+          if (S.custTab === 'orders') renderCustomerView();
+        }
+      } catch (e) {}
+    }
+
+    // Customer confirms they received their food
+    async function confirmDeliveryReceived(orderId) {
+      try {
+        const r = await fetch(`/api/orders/${orderId}/confirm-received`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + S.token
+          }
+        });
+        if (r.ok) {
+          toast('🎉 Delivery confirmed! Enjoy your lunch!');
+          haptic('success');
+          await fetchMyOrders();
+          renderCustomerView();
+        } else {
+          toast('Could not confirm delivery');
+        }
+      } catch (e) { toast('Error confirming receipt'); }
+    }
+
+    // ---------- Main Render Controller ----------
+    function render() {
+      // 1. If NOT authenticated, show the single universal Sign In / Register screen
+      if (!S.user) {
+        $('#appHeader').style.display = 'none';
+        $('#bottomNav').style.display = 'none';
+        renderAuthScreen();
+        return;
+      }
+
+      // 2. User is authenticated! Show Header
+      $('#appHeader').style.display = 'block';
+      const hAuth = $('#headerAuthArea');
+      const lmName = S.addr.split(',')[0].trim() || 'Bole Medhanialem';
+      const locText = $('#headerLocText');
+      if (locText) locText.textContent = lmName.length > 20 ? lmName.slice(0, 18) + '…' : lmName;
+
+      // Pure Customer view - ZERO admin clutter for regular customers!
+      const isAdmin = S.user.role === 'admin';
+      hAuth.innerHTML = `
+        ${isAdmin ? `<a href="/admin" target="_blank"><button class="sec" style="font-size:11px;padding:6px 10px;color:var(--ac);font-weight:800">⚡ Admin ↗</button></a>` : ''}
+        <div style="font-size:12px;font-weight:700">👤 ${esc(S.user.name.split(' ')[0])}</div>
+        <button class="sec" style="font-size:12px;padding:6px 10px;border-radius:24px" onclick="toggleTheme()" title="Toggle Light/Dark">${document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'}</button>
+        <button id="langBtn" class="sec" style="font-size:12px;padding:6px 12px;border-radius:24px" onclick="toggleLang()">${S.lang === 'en' ? 'አማርኛ' : 'English'}</button>
+        <button class="sec" style="font-size:12px;padding:6px 12px;border-radius:24px;color:var(--ac)" onclick="logoutUser()">🚪 Exit</button>
+      `;
+
+      // 3. Show Bottom Nav
+      $('#bottomNav').style.display = 'flex';
+      renderCustomerNav();
+
+      // 4. Render Active View
+      renderCustomerView();
+
+      // 5. Render Modals
+      renderModals();
+    }
+
+    // =========================================================================
+    // UNIVERSAL SIGN IN & REGISTRATION (NO TEMPTING ROLE BUTTONS)
+    // =========================================================================
+    function renderAuthScreen() {
+      const isLogin = S.authTab === 'login';
+
+      let h = `
+        <div style="max-width:440px;margin:50px auto" class="card">
+          <div style="text-align:center;margin-bottom:20px">
+            <div style="width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#ff462d 0%,#ff8038 100%);display:grid;place-items:center;font-size:32px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(255,70,45,0.35)">🍲</div>
+            <h2>Mesob Lunch</h2>
+            <p class="mu" style="font-size:13px;margin-top:4px">Addis Ababa authentic office lunch subscription & delivery</p>
+          </div>
+
+          <!-- Simple Toggle: Sign In vs Register -->
+          <div class="auth-tabs" style="margin-bottom:18px">
+            <button class="auth-tab-btn ${isLogin ? 'on' : ''}" onclick="S.authTab='login';render()">🔑 Sign In</button>
+            <button class="auth-tab-btn ${!isLogin ? 'on' : ''}" onclick="S.authTab='register';render()">✨ Create Account</button>
+          </div>
+
+          ${isLogin ? `
+            <form onsubmit="event.preventDefault();loginUser(this.ident.value, this.pwd.value)">
+              <label style="font-size:13px;font-weight:700">Phone Number or Username
+                <input name="ident" placeholder="e.g. 0911223344 or username" required autofocus>
+              </label>
+              <label style="font-size:13px;font-weight:700">Password
+                <input type="password" name="pwd" placeholder="••••••••" required>
+              </label>
+              <button class="pri" style="width:100%;padding:14px;font-size:15px;margin-top:6px" type="submit">
+                ${S.authLoading ? 'Signing in…' : 'Sign In to Mesob ➔'}
+              </button>
+            </form>
+          ` : `
+            <form onsubmit="event.preventDefault();registerUser(this.rName.value, this.rPhone.value, this.rUser.value, this.rPwd.value)">
+              <label style="font-size:13px;font-weight:700">Full Name
+                <input name="rName" placeholder="e.g. Abebe Kebede" required>
+              </label>
+              <label style="font-size:13px;font-weight:700">Ethiopian Phone Number
+                <input type="tel" name="rPhone" placeholder="09… or 07…" required>
+              </label>
+              <label style="font-size:13px;font-weight:700">Username
+                <input name="rUser" placeholder="e.g. abebe" required>
+              </label>
+              <label style="font-size:13px;font-weight:700">Password
+                <input type="password" name="rPwd" placeholder="••••••••" required>
+              </label>
+              <button class="pri" style="width:100%;padding:14px;font-size:15px;margin-top:6px" type="submit">
+                ${S.authLoading ? 'Creating Account…' : 'Register Account ➔'}
+              </button>
+            </form>
+          `}
+        </div>
+      `;
+
+      $('#appMain').innerHTML = h;
+    }
+
+    function renderCustomerNav() {
+      const c = calc();
+      const cnt = c.items.reduce((s, i) => s + i.q, 0);
+      const isAm = S.lang === 'am';
+
+      $('#bottomNav').innerHTML = `
+        <button class="${S.custTab === 'menu' ? 'on' : ''}" onclick="S.custTab='menu';render()">
+          <span class="ic">🍽️</span>
+          <span>${isAm ? 'ምናሌ' : 'Menu'}</span>
+        </button>
+        <button class="${S.custTab === 'cart' ? 'on' : ''}" onclick="S.custTab='cart';render()">
+          <span class="ic">🛒</span>
+          <span>${isAm ? 'ትዕዛዝ' : 'Cart'}${cnt ? ` (${cnt})` : ''}</span>
+        </button>
+        <button class="${S.custTab === 'orders' ? 'on' : ''}" onclick="S.custTab='orders';fetchMyOrders();render()">
+          <span class="ic">📦</span>
+          <span>${isAm ? 'መከታተያ' : 'My Orders'}</span>
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // CUSTOMER PORTAL VIEWS: MENU, CART, AND LIVE TRACKER
+    // =========================================================================
+    function renderCustomerView() {
+      const isAm = S.lang === 'am';
+      const c = calc();
+      const cnt = c.items.reduce((s, i) => s + i.q, 0);
+      const isFastingDay = [3, 5].includes(new Date().getDay());
+      let h = '';
+
+      // Tab A: Menu (Pure Customer Food Selection)
+      if (S.custTab === 'menu') {
+        h += `
+          <div class="hero-banner">
+            <div>
+              <div class="hero-tag">✨ Addis Office Lunch Pass</div>
+              <h2>${isAm ? 'ምሳዎን አስቀድመው ያቅዱ፣ እስከ 10% ቅናሽ ያግኙ' : 'Fresh Office Lunch Delivered Every Day'}</h2>
+              <p>${isAm ? 'ትኩስ የበዓልና የጾም ወጦች፣ ከስራ ጠረጴዛዎ ሳይነሱ በየቀኑ በሰዓቱ ይደርሳሉ።' : 'Authentic home-cooked stews delivered directly to your office desk. 1-click ordering, zero hassle.'}</p>
+            </div>
+          </div>
+        `;
+
+        // Wolt-Style Story Bubbles Strip with Fasting & Non-Fasting
+        h += `
+          <div class="story-scroll">
+            <div class="story-bubble" onclick="setFastingFilter('fast')">
+              <div class="story-ring"><div class="story-inner">🌱</div></div>
+              <span class="story-label">${isAm ? 'የጾም' : 'Fasting'}</span>
+            </div>
+            <div class="story-bubble" onclick="setFastingFilter('meat')">
+              <div class="story-ring"><div class="story-inner">🥩</div></div>
+              <span class="story-label">${isAm ? 'የፍስግ' : 'Non-Fasting'}</span>
+            </div>
+            <div class="story-bubble" onclick="setCategory('food')">
+              <div class="story-ring"><div class="story-inner">🥘</div></div>
+              <span class="story-label">${isAm ? 'ወጦች' : 'Stews'}</span>
+            </div>
+            <div class="story-bubble" onclick="setCategory('drink')">
+              <div class="story-ring"><div class="story-inner">☕</div></div>
+              <span class="story-label">${isAm ? 'ቡና' : 'Buna & Drinks'}</span>
+            </div>
+            <div class="story-bubble" onclick="setCategory('snack')">
+              <div class="story-ring"><div class="story-inner">🥟</div></div>
+              <span class="story-label">${isAm ? 'ሳምቡሳ' : 'Snacks'}</span>
+            </div>
+            <div class="story-bubble" onclick="triggerGps()">
+              <div class="story-ring"><div class="story-inner">📍</div></div>
+              <span class="story-label">${isAm ? 'አድራሻ' : 'Office Hub'}</span>
+            </div>
+          </div>
+        `;
+
+        if (isFastingDay) {
+          h += `
+            <div class="fasting-banner">
+              <span style="font-size:32px">🌿</span>
+              <div>
+                <b style="font-size:15px;color:var(--ok)">${isAm ? 'ዛሬ የጾም ቀን ነው (ረቡዕ/ዓርብ)' : 'Today is Fasting Day (Wednesday / Friday)'}</b>
+                <div class="mu" style="font-size:13px">${isAm ? 'የጾም በያይነቱ፣ ሽሮ፣ ምስርና ቆስጣ ወጥ ትኩስ ሆነው ተዘጋጅተዋል!' : 'Fresh Beyaynetu, Misir, Shiro, and plant-based fasting platters cooked fresh!'}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Category Filter Pills
+        h += `
+          <div class="cat-scroll">
+            ${[
+              ['all', '✨ ' + (isAm ? 'ሁሉም' : 'All Dishes')],
+              ['food', '🍛 ' + (isAm ? 'የወጥ ዓይነቶች' : 'Stews & Meals')],
+              ['drink', '☕ ' + (isAm ? 'ቡናና መጠጥ' : 'Buna & Drinks')],
+              ['snack', '🥟 ' + (isAm ? 'መክሰስና ዳቦ' : 'Snacks & Dabo')]
+            ].map(([id, label]) => `
+              <button class="cat-pill ${(S.c || 'all') === id ? 'on' : ''}" onclick="setCategory('${id}')">${label}</button>
+            `).join('')}
+          </div>
+
+          <!-- Fasting & Non-Fasting Explicit Filter Tabs -->
+          <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap">
+            <button class="cat-pill ${S.f === 'all' ? 'on' : ''}" style="padding:6px 14px;font-size:12px" onclick="setFastingFilter('all')">All</button>
+            <button class="cat-pill ${S.f === 'fast' ? 'on' : ''}" style="padding:6px 14px;font-size:12px" onclick="setFastingFilter('fast')">🌱 Fasting (የጾም)</button>
+            <button class="cat-pill ${S.f === 'meat' ? 'on' : ''}" style="padding:6px 14px;font-size:12px" onclick="setFastingFilter('meat')">🥩 Non-Fasting (የፍስግ)</button>
+          </div>
+
+          <!-- Instant Search -->
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="dishSearch" type="search" placeholder="${isAm ? 'የሚፈልጉትን ምግብ ስም ይተይቡ… (ሽሮ፣ ጥብስ፣ ሳምቡሳ…)' : 'Search authentic stews, kitfo, juices, snacks…'}" oninput="filterSearch(this.value)">
+          </div>
+        `;
+
+        // Quick Office Combos + 1-Tap Reorder Strip
+        const lastOrder = (S.myOrders || []).find(o => (o.items || []).length);
+        h += `
+          <div style="font-weight:800;font-size:13px;margin-bottom:8px;color:var(--tx-sub);display:flex;align-items:center;gap:6px">
+            <span>⚡ ${isAm ? 'ፈጣን የቢሮ ምሳ ጥቅሎች' : '1-Tap Office Combos & Quick Reorder'}</span>
+          </div>
+          <div class="combo-strip">
+            ${lastOrder ? `
+              <div class="combo-card" style="border-color:var(--ok);background:var(--ok-light)" onclick="reorderLast()">
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:var(--ok)">🔁 ${isAm ? 'የበፊቱን ይድገሙ' : 'ORDER AGAIN'}</div>
+                  <b style="font-size:13px;display:block;margin-top:2px">${esc((lastOrder.items || []).map(i => i.q + '× ' + i.n).join(', ').slice(0, 34))}</b>
+                </div>
+                <span class="pri" style="padding:6px 12px;border-radius:20px;font-size:12px;background:var(--ok);border-color:var(--ok);box-shadow:none">+ Add</span>
+              </div>
+            ` : ''}
+            <div class="combo-card" onclick="addCombo([3, 10])">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:var(--ok)">🌱 FASTING COMBO</div>
+                <b style="font-size:13px;display:block;margin-top:2px">Beyaynetu + Buna</b>
+              </div>
+              <span class="pri" style="padding:6px 12px;border-radius:20px;font-size:12px;box-shadow:none">+ Add</span>
+            </div>
+            <div class="combo-card" onclick="addCombo([8, 11])">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:var(--ac)">🥩 EXECUTIVE COMBO</div>
+                <b style="font-size:13px;display:block;margin-top:2px">Beef Tibs + Spris Juice</b>
+              </div>
+              <span class="pri" style="padding:6px 12px;border-radius:20px;font-size:12px;box-shadow:none">+ Add</span>
+            </div>
+            <div class="combo-card" onclick="addCombo([16, 10])">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:var(--mu)">🥟 AFTERNOON BREAK</div>
+                <b style="font-size:13px;display:block;margin-top:2px">Lentil Sambusa + Buna</b>
+              </div>
+              <span class="pri" style="padding:6px 12px;border-radius:20px;font-size:12px;box-shadow:none">+ Add</span>
+            </div>
+          </div>
+        `;
+
+        // Modern Photo-First Dish Cards Grid
+        const filtered = DISHES.filter(d => ((S.c || 'all') === 'all' || (d.c || 'food') === S.c) && (S.f === 'all' || (S.f === 'fast') === !!d.f) && !d.so);
+        h += `<div class="dish-grid" id="dishGrid">` + filtered.map(d => {
+          const q = S.cart[d.id] || 0;
+          const imgSrc = d.img || `/images/dishes/dish-${d.id}.jpg`;
+          return `
+            <div class="dish-card" data-search="${esc((d.n + ' ' + (d.a || '') + ' ' + (d.d || '')).toLowerCase())}" onclick="openDishDetail(${d.id})">
+              <div class="dish-photo-wrap">
+                <img class="dish-photo" src="${esc(imgSrc)}" alt="${esc(d.n)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <span class="dish-photo-fallback">${d.e}</span>
+                <span class="dish-photo-badge ${d.f ? 'fast' : 'non-fast'}">${d.f ? '🌱 Fasting' : '🥩 Non-Fasting'}</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-meta">
+                  <div class="dish-name">${nm(d)}</div>
+                  <div class="dish-am">${d.a ? esc(d.a) : ''}</div>
+                  <div class="dish-desc">${esc(d.d || '')}</div>
+                </div>
+                <div class="dish-bottom">
+                  <div class="dish-price">${etb(d.p)}</div>
+                  ${q ? `
+                    <div class="btn-stepper" onclick="event.stopPropagation()">
+                      <button onclick="modCart(${d.id}, -1)">−</button>
+                      <span>${q}</span>
+                      <button onclick="modCart(${d.id}, 1)">+</button>
+                    </div>
+                  ` : `
+                    <button class="btn-add" onclick="event.stopPropagation();modCart(${d.id}, 1)">+ Add</button>
+                  `}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+
+        // Floating Cart Summary Pill
+        if (cnt) {
+          h += `
+            <div class="cart-float">
+              <button class="cart-float-btn" onclick="S.custTab='cart';render()">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <span style="background:rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:13px">${cnt} meals</span>
+                  <span>${etb(c.per)}</span>
+                </div>
+                <span>${isAm ? 'ትዕዛዝ ያጠናቁ' : 'Review & Checkout'} →</span>
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      // Tab B: Cart & 1-Tap Checkout
+      else if (S.custTab === 'cart') {
+        if (!cnt) {
+          h += `
+            <div class="card" style="text-align:center;padding:60px 20px">
+              <div style="font-size:56px;margin-bottom:14px">🛒</div>
+              <h2>${isAm ? 'ትዕዛዝዎ ባዶ ነው' : 'Your Lunch Cart is Empty'}</h2>
+              <p class="mu" style="margin:8px 0 20px">${isAm ? 'እባክዎ ከምናሌው ጣፋጭ ምግቦችን ይምረጡ' : 'Explore our authentic home-cooked stews and build your lunch plan.'}</p>
+              <button class="pri" onclick="S.custTab='menu';render()">${isAm ? 'ምናሌ ይመልከቱ' : 'Browse Menu'}</button>
+            </div>
+          `;
+        } else {
+          h += `
+            <div class="row" style="margin-bottom:14px">
+              <h2>${isAm ? 'የምሳ ትዕዛዝ ማጠቃለያ' : 'Lunch Subscription & Checkout'}</h2>
+              <button class="sec" style="font-size:12px;padding:6px 14px" onclick="S.cart={};save();render()">🗑 Clear Cart</button>
+            </div>
+
+            <!-- Items in Cart -->
+            <div class="card">
+              <h3 style="margin-bottom:14px">🍛 ${isAm ? 'የተመረጡ ምግቦች' : 'Selected Dishes'}</h3>
+              ${c.items.map(i => `
+                <div class="row" style="padding:12px 0;border-bottom:1px solid var(--bd-light)">
+                  <div style="display:flex;align-items:center;gap:14px">
+                    <span style="font-size:32px">${i.e}</span>
+                    <div>
+                      <b>${nm(i)}</b>
+                      <div class="mu" style="font-size:12px">${etb(i.p)} each</div>
+                    </div>
+                  </div>
+                  <div class="btn-stepper">
+                    <button onclick="modCart(${i.id}, -1)">−</button>
+                    <span>${i.q}</span>
+                    <button onclick="modCart(${i.id}, 1)">+</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Plan Choice -->
+            <div class="card">
+              <h3 style="margin-bottom:14px">📅 ${isAm ? 'የምሳ እቅድዎን ይምረጡ' : 'Lunch Plan'}</h3>
+              <div class="grid-2">
+                ${[
+                  ['once', '⚡ ' + (isAm ? 'የአንድ ቀን ምሳ' : 'Single Lunch'), 'Standard meal'],
+                  ['week', '💼 ' + (isAm ? 'የ1 ሳምንት ዕቅድ' : 'Weekly Pass'), '5% OFF (5 Days)'],
+                  ['month', '🏆 ' + (isAm ? 'የ1 ወር ዕቅድ' : 'Monthly Pass'), '10% OFF (22 Days)'],
+                  ['custom', '🗓️ ' + (isAm ? 'የራሴ ቀናት' : 'Custom Days'), 'Choose 1–60 days']
+                ].map(([id, title, desc]) => `
+                  <button class="sec ${S.plan === id ? 'on' : ''}" style="padding:14px;text-align:left;border-width:2px;${S.plan === id ? 'border-color:var(--ac);background:var(--ac-light)' : ''}" onclick="setPlan('${id}')">
+                    <b style="font-size:14px;display:block">${title}</b>
+                    <small class="mu" style="font-size:11px">${desc}</small>
+                  </button>
+                `).join('')}
+              </div>
+
+              ${S.plan === 'custom' ? `
+                <div style="margin-top:14px">
+                  <label><b>${isAm ? 'የቀናት ብዛት' : 'Total Days'}:</b> ${S.nd}
+                    <input type="range" min="1" max="60" value="${S.nd}" oninput="S.nd=+this.value;save();render()">
+                  </label>
+                </div>
+              ` : ''}
+
+              <!-- Pre-filled Date & Window -->
+              <div style="margin-top:14px">
+                <label><b>${isAm ? 'የመጀመሪያ የማድረሻ ቀን' : 'First Delivery Date'}</b>
+                  <input type="date" value="${S.start}" min="${window.serverMeta?.isPastCutoff ? fmt(tm) : fmt(new Date())}" onchange="S.start=this.value;save();render()">
+                </label>
+                ${window.serverMeta?.isPastCutoff ? `
+                  <small style="color:var(--ac);display:block;margin-top:-6px;margin-bottom:10px;font-weight:600">⏱️ Today's 10:30 AM lunch cutoff has passed. Deliveries start tomorrow.</small>
+                ` : ''}
+
+                <label><b>${isAm ? 'የማድረሻ ሰዓት መስኮት' : 'Office Drop Window'}</b>
+                  <select onchange="S.slot=this.value;save()">
+                    ${['11:30–12:00', '12:00–12:30', '12:30–13:00', '13:00–13:30'].map(s => `
+                      <option ${s === S.slot ? 'selected' : ''}>${s}</option>
+                    `).join('')}
+                  </select>
+                </label>
+
+                ${S.plan !== 'once' ? `
+                  <label style="display:flex;align-items:center;gap:8px;margin-top:8px">
+                    <input type="checkbox" style="width:auto" ${S.fastingSmart ? 'checked' : ''} onchange="S.fastingSmart=this.checked;save();render()">
+                    <span style="font-weight:700;color:var(--ok)">🌱 Auto-switch to Fasting on Wednesdays & Fridays</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:8px;margin-top:6px">
+                    <input type="checkbox" style="width:auto" ${S.sun ? 'checked' : ''} onchange="S.sun=this.checked;save();render()">
+                    <span>Skip Sundays (እሁድ አይድረስ)</span>
+                  </label>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Destination & Pre-filled Contact -->
+            <div class="card">
+              <h3 style="margin-bottom:14px">📍 ${isAm ? 'የቢሮ / የማድረሻ አድራሻ' : 'Office Destination & Drop-Point'}</h3>
+
+              <div style="background:var(--ok-light);border:1.5px solid var(--ok);border-radius:var(--r-md);padding:14px;margin-bottom:14px">
+                <div class="row">
+                  <b style="color:var(--ok)">✅ Drop-Point: ${esc(S.addr)}</b>
+                  <button class="sec" style="padding:4px 10px;font-size:12px" onclick="triggerGps()">Change Landmark</button>
+                </div>
+              </div>
+
+              <label><b>${isAm ? 'ሕንፃ፣ ፎቅ፣ ቢሮ ቁጥር' : 'Building Name, Floor, Suite/Office #'}</b>
+                <input placeholder="e.g. Morning Star Mall 4th Floor, Suite 402" value="${esc(S.addr)}" oninput="S.addr=this.value;save()">
+              </label>
+
+              <label><b>${isAm ? 'ስልክ ቁጥር' : 'Phone Number (for Courier Call)'}</b>
+                <input type="tel" placeholder="09… / 07…" value="${esc(S.phone || S.user?.phone || '')}" oninput="S.phone=this.value;save()">
+              </label>
+
+              <label><b>${isAm ? 'ልዩ ማስታወሻ ለኩሽና' : 'Special Kitchen Instructions (Optional)'}</b>
+                <input placeholder="e.g. Extra injera, call on arrival" value="${esc(S.note)}" oninput="S.note=this.value;save()">
+              </label>
+            </div>
+
+            <!-- Payment & Promo -->
+            <div class="card">
+              <h3 style="margin-bottom:14px">💳 ${isAm ? 'የክፍያ ዘዴ' : 'Payment Method'}</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+                <button class="sec ${S.pay === 'tb' ? 'on' : ''}" style="padding:14px;border-width:2px;${S.pay === 'tb' ? 'border-color:var(--ac);background:var(--ac-light)' : ''}" onclick="S.pay='tb';render()">
+                  <b>📱 telebirr</b>
+                </button>
+                <button class="sec ${S.pay === 'chapa' ? 'on' : ''}" style="padding:14px;border-width:2px;${S.pay === 'chapa' ? 'border-color:var(--ac);background:var(--ac-light)' : ''}" onclick="S.pay='chapa';render()">
+                  <b>💳 Chapa</b>
+                </button>
+                <button class="sec ${S.pay === 'cod' ? 'on' : ''}" style="padding:14px;border-width:2px;${S.pay === 'cod' ? 'border-color:var(--ac);background:var(--ac-light)' : ''}" onclick="S.pay='cod';render()">
+                  <b>💵 Cash (COD)</b>
+                </button>
+              </div>
+
+              <!-- Promo Code & Courier Tip -->
+              <div style="margin-top:14px">
+                <input style="margin:0;text-transform:uppercase" placeholder="Promo code (MESOB15, LUNCH10, ADDIS5)" value="${esc(S.promo)}" oninput="S.promo=this.value;save();render()">
+              </div>
+              <div style="margin-top:14px">
+                <b style="font-size:13px;display:block;margin-bottom:8px">🛵 ${isAm ? 'ለአድራሽ ጉርሻ (በቀን)' : 'Courier Appreciation Tip (per day)'}</b>
+                <div style="display:flex;gap:8px">
+                  ${[0, 10, 20].map(t => `
+                    <button class="sec" style="flex:1;padding:9px;font-size:13px;${(+S.tip || 0) === t ? 'border-color:var(--ac);background:var(--ac-light);color:var(--ac)' : ''}" onclick="S.tip=${t};save();render()">
+                      ${t === 0 ? 'No tip' : '+' + etb(t)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Breakdown -->
+            <div class="card">
+              <div class="row"><span>${c.n} day(s) × ${etb(c.per)}</span><span>${etb(c.sub)}</span></div>
+              ${c.off ? `<div class="row" style="color:var(--ok)"><span>Subscription Savings (${c.disc * 100}%)</span><span>−${etb(c.off)}</span></div>` : ''}
+              ${c.off2 ? `<div class="row" style="color:var(--ok)"><span>Promo Code (${S.promo.toUpperCase()})</span><span>−${etb(c.off2)}</span></div>` : ''}
+              <div class="row"><span>Courier Dispatch Fee</span><span>${etb(c.fee)}</span></div>
+              ${c.tip ? `<div class="row"><span>Courier Tip (${c.n}d × ${etb(S.tip)})</span><span>${etb(c.tip)}</span></div>` : ''}
+              <div class="row" style="font-size:20px;font-weight:800;padding-top:14px;margin-top:10px;border-top:1px solid var(--bd)">
+                <span>Total Due</span>
+                <span style="color:var(--ac)">${etb(c.total)}</span>
+              </div>
+            </div>
+
+            <!-- 1-Click Final Order Button -->
+            <button class="pri" style="width:100%;font-size:16px;padding:17px;margin-bottom:30px" onclick="submitOrder()">
+              ⚡ ${isAm ? 'ትዕዛዙን አረጋግጥ' : 'Confirm & Place Lunch Order'} · ${etb(c.total)}
+            </button>
+          `;
+        }
+      }
+
+      // Tab C: Live Order Tracking (With Customer Confirmation Requirement!)
+      else if (S.custTab === 'orders') {
+        h += `<h2 style="margin-bottom:16px">📦 ${isAm ? 'የትዕዛዝ ሁኔታ መከታተያ' : 'Live Order Tracking'}</h2>`;
+        const orderList = S.myOrders.length ? S.myOrders : S.orders;
+
+        if (!orderList.length) {
+          h += `
+            <div class="card" style="text-align:center;padding:50px">
+              <div style="font-size:48px;margin-bottom:12px">📦</div>
+              <p class="mu">No orders found for this account.</p>
+              <button class="pri" style="margin-top:16px" onclick="S.custTab='menu';render()">Explore Menu & Order</button>
+            </div>
+          `;
+        } else {
+          const steps = [
+            { id: 'confirmed', label: 'Confirmed', icon: '✅' },
+            { id: 'cooking', label: 'Cooking', icon: '👩‍🍳' },
+            { id: 'way', label: 'On Way', icon: '🛵' },
+            { id: 'arrived', label: 'Arrived', icon: '📍' },
+            { id: 'delivered', label: 'Delivered', icon: '🍽️' }
+          ];
+
+          h += orderList.map(o => {
+            const stName = o.status || o.st || 'confirmed';
+            const curIdx = steps.findIndex(s => s.id === stName);
+            const isDispatched = stName === 'way' || stName === 'arrived';
+            const isArrived = stName === 'arrived';
+            const isDelivered = stName === 'delivered';
+
+            const statusLabels = {
+              confirmed: '✅ Order Confirmed & Queued in Kitchen',
+              cooking: '👩‍🍳 Chef is Currently Cooking Your Meal',
+              way: '🛵 Courier is Out for Delivery! Heading to your location',
+              arrived: '📍 Courier has Arrived! Handing over your lunch',
+              delivered: '🎉 Delivered & Received! Thank you',
+              cancelled: '❌ Order Cancelled'
+            };
+
+            return `
+              <div class="card">
+                <div class="row">
+                  <div>
+                    <b>#${esc(o.id)}</b> · <span class="mu">${esc(o.slot)}</span>
+                  </div>
+                  <span class="dish-badge ${o.paid || o.pay === 'cod' ? 'fast' : 'non-fast'}">
+                    ${o.paid ? '✓ Paid' : o.pay === 'cod' ? 'Cash on Delivery' : 'Pending'}
+                  </span>
+                </div>
+
+                <div style="background:var(--cd-sub);border-radius:var(--r-md);padding:10px 14px;margin:10px 0;font-weight:800;color:var(--ac);font-size:14px">
+                  ${statusLabels[stName] || 'Order in Progress'}
+                </div>
+
+                <div style="font-weight:700;margin:6px 0">${(o.items || []).map(i => i.q + '× ' + esc(i.n)).join(', ')}</div>
+                <div class="mu" style="font-size:13px">📍 ${esc(o.addr)}</div>
+                ${o.rider ? `<div style="font-size:13px;font-weight:700;margin-top:6px;color:var(--ok)">🛵 Assigned Courier: ${esc(o.rider)}</div>` : ''}
+
+                <!-- Customer Order Modification & Cancellation in Confirmed Mode -->
+                ${stName === 'confirmed' ? `
+                  <div style="display:flex;gap:8px;margin:12px 0 6px;padding-top:10px;border-top:1px solid var(--bd-light);flex-wrap:wrap">
+                    <button class="sec" style="font-size:12px;padding:6px 12px" onclick="openAddItemsModal('${esc(o.id)}')">
+                      + Add Dishes / Extra Items
+                    </button>
+                    <button class="sec" style="font-size:12px;padding:6px 12px;color:var(--ac);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))" onclick="openCancelOrderModal('${esc(o.id)}')">
+                      🗑️ Cancel Order (Non-Refundable)
+                    </button>
+                  </div>
+                ` : stName === 'cancelled' ? `
+                  <div style="background:#fef2f2;border:1.5px solid #f87171;color:#b91c1c;border-radius:var(--r-md);padding:10px 14px;margin:12px 0;font-weight:700;font-size:13px">
+                    ❌ Order Cancelled (Payments are non-refundable as per policy)
+                  </div>
+                ` : ''}
+
+                <!-- Customer Confirmation Prompt: MUST tap received to confirm delivery! -->
+                ${isDispatched ? `
+                  <div style="background:var(--ok-light);border:2px solid var(--ok);border-radius:var(--r-md);padding:16px;margin:16px 0;text-align:center">
+                    <div style="font-weight:800;font-size:15px;color:var(--ok);margin-bottom:6px">
+                      ${isArrived ? '📍 Courier has arrived at your location with your lunch!' : '🛵 Courier is arriving with your lunch!'}
+                    </div>
+                    <p style="font-size:13px;color:var(--tx-sub);margin-bottom:12px">
+                      Did you receive your lunch order? Please tap below to confirm receipt.
+                    </p>
+                    <button class="pri" style="background:var(--ok);border-color:var(--ok);padding:12px 24px;font-size:14px;box-shadow:0 4px 14px rgba(16,185,129,0.3)" onclick="confirmDeliveryReceived('${esc(o.id)}')">
+                      ✅ I Have Received My Lunch!
+                    </button>
+                  </div>
+                ` : isDelivered ? `
+                  <div style="background:var(--ok-light);border:1px solid var(--ok);border-radius:var(--r-md);padding:10px 14px;margin:12px 0;font-weight:800;color:var(--ok);font-size:13px;display:flex;align-items:center;gap:8px">
+                    <span>🎉 Customer Confirmed: Food Received & Delivered! Enjoy your meal.</span>
+                  </div>
+                ` : ''}
+
+                <!-- Animated Step Tracker with Connecting Bar -->
+                ${stName !== 'cancelled' ? `<div style="position:relative;margin:24px 0 12px">
+                  <div style="position:absolute;top:18px;left:10%;right:10%;height:3px;background:var(--bd);z-index:0"></div>
+                  <div style="position:absolute;top:18px;left:10%;width:${Math.max(0, Math.min(80, (curIdx / (steps.length - 1)) * 80))}%;height:3px;background:var(--ac);z-index:0;transition:width 0.4s ease"></div>
+                  <div style="display:flex;justify-content:space-between;position:relative;z-index:1">
+                    ${steps.map((st, idx) => `
+                      <div style="text-align:center;flex:1">
+                        <div style="width:36px;height:36px;border-radius:50%;margin:auto;display:grid;place-items:center;background:${idx <= curIdx ? 'var(--ac)' : 'var(--cd)'};color:${idx <= curIdx ? '#fff' : 'var(--mu)'};border:2px solid ${idx <= curIdx ? 'var(--ac)' : 'var(--bd)'};font-weight:800;font-size:14px;box-shadow:${idx <= curIdx ? '0 4px 12px var(--ac-glow)' : 'none'}">
+                          ${idx < curIdx ? '✓' : st.icon}
+                        </div>
+                        <div style="font-size:11px;font-weight:${idx === curIdx ? '800' : '600'};color:${idx === curIdx ? 'var(--ac)' : 'var(--mu)'};margin-top:6px">
+                          ${st.label}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      $('#appMain').innerHTML = h;
+    }
+
+    // ---------- Modals: Dish Modal & Location Modal ----------
+    function renderModals() {
+      const isAm = S.lang === 'am';
+      let mHtml = '';
+
+      if (S.detailModal) {
+        const d = S.detailModal;
+        const q = S.cart[d.id] || 0;
+        const imgSrc = d.img || `/images/dishes/dish-${d.id}.jpg`;
+        mHtml = `
+          <div class="modal-overlay" onclick="S.detailModal=null;render()">
+            <div class="modal-box" style="padding:0;overflow:hidden" onclick="event.stopPropagation()">
+              <div style="position:relative;height:220px;background:var(--cd-sub);display:grid;place-items:center">
+                <img src="${esc(imgSrc)}" alt="${esc(d.n)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <span style="font-size:72px;display:none">${d.e}</span>
+                <button class="sec" style="position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;padding:0" onclick="S.detailModal=null;render()">✕</button>
+              </div>
+              <div style="padding:22px 26px 26px">
+                <div style="margin-bottom:14px">
+                  <span class="dish-badge ${d.f ? 'fast' : 'non-fast'}" style="margin-top:0;margin-bottom:8px">${d.f ? '🌱 Fasting (Vegan)' : '🥩 Non-Fasting (Meat)'}</span>
+                  <h2>${nm(d)}</h2>
+                  <div class="mu" style="font-family:'Noto Sans Ethiopic';font-weight:600">${d.a ? esc(d.a) : ''}</div>
+                </div>
+
+              <p class="mu" style="font-size:14px;line-height:1.55;margin-bottom:18px">${esc(d.d || '')}</p>
+
+              <div style="background:var(--cd-sub);padding:16px;border-radius:var(--r-lg);margin-bottom:18px">
+                <div class="row">
+                  <b>Spice Level:</b>
+                  <span>${d.f ? '🌶️ Balanced Berbere' : '🌶️🌶️ Medium Hot'}</span>
+                </div>
+                <div class="row" style="margin-top:8px">
+                  <b>Serving:</b>
+                  <span>Individual Office Lunch with Fresh Teff Injera</span>
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:20px">
+                <span style="font-size:24px;font-weight:800;color:var(--tx)">${etb(d.p)}</span>
+                <div class="btn-stepper">
+                  <button onclick="modCart(${d.id}, -1)">−</button>
+                  <span>${q || 1}</span>
+                  <button onclick="modCart(${d.id}, 1)">+</button>
+                </div>
+              </div>
+
+              <button class="pri" style="width:100%;margin-top:18px;padding:15px;font-size:15px" onclick="if(!q)modCart(${d.id}, 1);S.detailModal=null;render()">
+                Add to Lunch Order · ${etb(d.p * (q || 1))}
+              </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (S.locModal) {
+        const lm = S.locModal;
+        const out = lm.distKitchen > RADIUS_KM;
+        mHtml = `
+          <div class="modal-overlay">
+            <div class="modal-box">
+              <h3 style="margin-bottom:6px">📍 Confirm Delivery Drop-Point</h3>
+              <p class="mu" style="font-size:13px;margin-bottom:16px">Detected coordinates near this Addis corridor:</p>
+
+              <div style="background:var(--cd-sub);border:1px solid var(--bd);padding:16px;border-radius:var(--r-lg);margin-bottom:16px">
+                <div style="font-weight:800;font-size:16px">🏢 ${esc(isAm ? lm.landmarkAm : lm.landmark)}</div>
+                <div class="mu" style="font-size:13px;margin-top:4px">
+                  ${lm.distLm ? `~${lm.distLm}m from landmark · ` : ''}${lm.distKitchen.toFixed(1)} km from Mesob Kitchen (~${Math.round(15 + lm.distKitchen * 3)} min dispatch)
+                </div>
+                <div class="mu" style="font-size:11px;margin-top:2px">GPS: ${lm.lat}, ${lm.lng}</div>
+                ${out ? `<div style="color:var(--ac);font-weight:700;margin-top:6px">⚠️ Note: Over 15 km standard radius</div>` : ''}
+              </div>
+
+              <label style="font-size:13px;font-weight:700">Choose / Switch Office Landmark:
+                <select id="lmSelectBox" onchange="onLandmarkSelect(this.value)">
+                  ${LANDMARKS.map(l => `
+                    <option value="${l.lat},${l.lng}|${esc(l.name)}|${esc(l.a)}" ${l.name === lm.landmark ? 'selected' : ''}>
+                      ${esc(isAm ? l.a : l.name)}
+                    </option>
+                  `).join('')}
+                </select>
+              </label>
+
+              <label style="font-size:13px;font-weight:700;display:block;margin-top:8px">Building Name, Floor, Suite/Office #:
+                <input id="lmBldgInput" placeholder="e.g. Morning Star Mall 4th Floor, Suite 402" value="${esc(lm.building)}">
+              </label>
+
+              <div style="display:flex;gap:10px;margin-top:18px">
+                <button class="pri" style="flex:1;padding:14px" onclick="confirmGpsDrop()">
+                  ✅ Confirm Location
+                </button>
+                <button class="sec" onclick="S.locModal=null;render()">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      $('#modalLayer').innerHTML = mHtml;
+    }
+
+    // ---------- Actions & Shared Logic ----------
+    function modCart(id, delta) {
+      S.cart[id] = (S.cart[id] || 0) + delta;
+      if (S.cart[id] <= 0) delete S.cart[id];
+      haptic('light');
+      save();
+      render();
+    }
+
+    function openDishDetail(id) {
+      const d = DISHES.find(x => x.id === id);
+      if (d) { S.detailModal = d; render(); }
+    }
+
+    function setCategory(c) { S.c = c; render(); }
+    function setFastingFilter(f) { S.f = f; render(); }
+    function setPlan(p) { S.plan = p; save(); render(); }
+
+    function toggleTheme() {
+      const cur = document.documentElement.dataset.theme;
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('ml_theme', next);
+      render();
+    }
+    try { const th = localStorage.getItem('ml_theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+
+    function addCombo(ids) {
+      let added = 0;
+      ids.forEach(id => {
+        const d = DISHES.find(x => x.id === id && !x.so);
+        if (d) { S.cart[id] = (S.cart[id] || 0) + 1; added++; }
+      });
+      if (added) { haptic('success'); save(); render(); toast('✓ Combo added to your lunch cart!'); }
+    }
+
+    function reorderLast() {
+      const last = (S.myOrders || []).find(o => (o.items || []).length);
+      if (!last) return;
+      (last.items || []).forEach(i => {
+        const d = DISHES.find(x => x.id === i.id && !x.so);
+        if (d) S.cart[i.id] = (S.cart[i.id] || 0) + i.q;
+      });
+      haptic('success'); save(); S.custTab = 'cart'; render();
+      toast('🔁 Previous order loaded into cart!');
+    }
+
+    function filterSearch(val) {
+      const q = val.toLowerCase();
+      document.querySelectorAll('#dishGrid .dish-card').forEach(el => {
+        el.style.display = el.dataset.search.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function triggerGps() {
+      toast('📡 Acquiring device location…');
+      const onPos = (lat, lng) => {
+        const dK = km(KITCHEN.lat, KITCHEN.lng, lat, lng);
+        const nl = nearestLandmark(lat, lng);
+        S.locModal = {
+          lat: (+lat).toFixed(5),
+          lng: (+lng).toFixed(5),
+          landmark: nl.landmark.name,
+          landmarkAm: nl.landmark.a,
+          distKitchen: dK,
+          distLm: Math.round(nl.distKm * 1000),
+          building: S.addr.includes(',') ? S.addr.split(',').slice(1).join(',').trim() : (S.addr || '')
+        };
+        render();
+      };
+
+      if (tg?.LocationManager && tg.isVersionAtLeast && tg.isVersionAtLeast('7.0')) {
+        tg.LocationManager.init(() => {
+          tg.LocationManager.getLocation(loc => {
+            if (loc) return onPos(loc.latitude, loc.longitude);
+            fallbackGps();
+          });
+        });
+        return;
+      }
+      fallbackGps();
+
+      function fallbackGps() {
+        if (!navigator.geolocation) return fallbackPick();
+        navigator.geolocation.getCurrentPosition(
+          p => onPos(p.coords.latitude, p.coords.longitude),
+          () => fallbackPick(),
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      }
+      function fallbackPick() {
+        const first = LANDMARKS[0];
+        S.locModal = {
+          lat: first.lat.toFixed(5),
+          lng: first.lng.toFixed(5),
+          landmark: first.name,
+          landmarkAm: first.a,
+          distKitchen: km(KITCHEN.lat, KITCHEN.lng, first.lat, first.lng),
+          distLm: 0,
+          building: S.addr || ''
+        };
+        toast('Please choose your office landmark');
+        render();
+      }
+    }
+
+    function onLandmarkSelect(val) {
+      if (!val || !S.locModal) return;
+      const [coords, enName, amName] = val.split('|');
+      const [lt, lg] = coords.split(',');
+      S.locModal.lat = (+lt).toFixed(5);
+      S.locModal.lng = (+lg).toFixed(5);
+      S.locModal.landmark = enName;
+      S.locModal.landmarkAm = amName;
+      S.locModal.distKitchen = km(KITCHEN.lat, KITCHEN.lng, +lt, +lg);
+      S.locModal.distLm = 0;
+      render();
+    }
+
+    function confirmGpsDrop() {
+      const bldg = ($('#lmBldgInput') || {}).value || '';
+      const sel = ($('#lmSelectBox') || {}).value || '';
+      if (sel) {
+        const [coords, enName, amName] = sel.split('|');
+        const [lt, lg] = coords.split(',');
+        S.lat = lt; S.lng = lg;
+        const name = S.lang === 'am' ? amName : enName;
+        S.addr = bldg ? `${name}, ${bldg}` : name;
+      }
+      S.locModal = null;
+      haptic('success');
+      save();
+      render();
+      toast('✓ Drop-point confirmed!');
+    }
+
+    // ---------- Submitting Order with Instant Synchronization ----------
+    async function submitOrder() {
+      const c = calc();
+      if (!c.items.length) return toast('Please select at least one meal.');
+
+      if (!S.user) {
+        toast('Please sign in to confirm your order.');
+        renderAuthScreen();
+        return;
+      }
+
+      if (!S.addr.trim() || !(S.lat || S.link)) return toast('Please confirm your delivery location.');
+      if (S.lat && km(KITCHEN.lat, KITCHEN.lng, +S.lat, +S.lng) > RADIUS_KM) return toast('Outside 15 km delivery coverage.');
+      
+      const phoneNum = S.phone || S.user?.phone || '';
+      if (!/^(\+251|0)?[79]\d{8}$/.test(String(phoneNum).replace(/\s/g, ''))) return toast('Please enter a valid Ethiopian phone number.');
+
+      const o = {
+        id: 'ML' + String(Date.now()).slice(-6),
+        items: c.items.map(i => ({ id: i.id, n: i.n, q: i.q })),
+        dates: c.dates,
+        slot: S.slot,
+        addr: S.addr,
+        phone: phoneNum,
+        lat: S.lat ? +S.lat : undefined,
+        lng: S.lng ? +S.lng : undefined,
+        link: S.link,
+        total: c.total,
+        note: S.note,
+        promo: (S.promo || '').trim().toUpperCase(),
+        tip: +S.tip || 0,
+        pay: S.pay,
+        t0: Date.now(),
+        skipped: [],
+        customerName: S.user?.name || '',
+        telegramChatId: tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : undefined
+      };
+
+      try {
+        const r = await fetch('/api/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(S.token ? { 'Authorization': 'Bearer ' + S.token } : {})
+          },
+          body: JSON.stringify(o)
+        });
+        const j = await r.json();
+        if (j.id) {
+          o.id = j.id;
+          o.total = j.total;
+
+          S.orders.unshift(o);
+          S.cart = {};
+          save();
+
+          if (j.payUrl && j.payUrl.includes('pay-demo')) {
+            openDemoPayModal(j.id, o.total, o.pay, j.payUrl);
+            return;
+          } else if (j.payUrl) {
+            location.href = j.payUrl;
+            return;
+          }
+
+          o.status = 'confirmed';
+          haptic('success');
+          
+          S.custTab = 'orders';
+          await fetchMyOrders();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          toast('✓ Order placed & confirmed! Live kitchen tracking started.');
+        } else {
+          toast(j.error || 'Server error');
+        }
+      } catch (e) { toast('Could not connect to server'); }
+    }
+
+    function openDemoPayModal(orderId, total, method, payUrl) {
+      const label = method === 'chapa' ? 'Chapa (Telebirr / CBE / Cards)' : 'telebirr';
+      $('#modalLayer').innerHTML = `
+        <div class="modal-overlay">
+          <div class="modal-box" style="text-align:center">
+            <div class="dish-badge fast" style="margin-bottom:10px">${esc(label)} · Demo Mode</div>
+            <h3>Complete Payment</h3>
+            <p class="mu" style="font-size:13px;margin:6px 0 14px">Order #${esc(orderId)}</p>
+            <div style="font-size:32px;font-weight:800;color:var(--ac);margin-bottom:18px">${etb(total)}</div>
+            <button class="pri" style="width:100%;padding:14px;font-size:15px" onclick="confirmDemoPay('${esc(payUrl)}')">
+              ✓ Confirm ${esc(method === 'chapa' ? 'Chapa' : 'telebirr')} Payment
+            </button>
+            <button class="sec" style="width:100%;margin-top:10px" onclick="closeModal();S.custTab='orders';fetchMyOrders();render()">
+              Pay Later (Keep Pending)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function confirmDemoPay(payUrl) {
+      try {
+        await fetch(payUrl, { headers: { Accept: 'application/json' } });
+        closeModal();
+        haptic('success');
+        S.custTab = 'orders';
+        await fetchMyOrders();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        toast('✓ Payment confirmed! Live kitchen tracking started.');
+      } catch (e) {
+        toast('Payment confirmation failed');
+      }
+    }
+
+    // Customer Cancellation Modal with Non-Refundable Policy Notice
+    function openCancelOrderModal(orderId) {
+      $('#modalLayer').innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <div style="text-align:center;margin-bottom:16px">
+              <div style="font-size:46px;margin-bottom:8px">⚠️</div>
+              <h3>Cancel Order #${esc(orderId)}?</h3>
+              <div style="font-size:13px;color:#991b1b;background:#fee2e2;border:1.5px solid #f87171;padding:12px 14px;border-radius:12px;margin:14px 0;text-align:left;line-height:1.4">
+                <b>⚠️ NON-REFUNDABLE NOTICE:</b><br>
+                As per lunchtime kitchen prep policy, payments are strictly <b>non-refundable</b> once placed. If you cancel, your order will not be cooked or delivered.
+              </div>
+              <p class="mu" style="font-size:13px">
+                Are you sure you still want to cancel this order?
+              </p>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px">
+              <button class="pri" style="flex:1;background:var(--ac);border-color:var(--ac);padding:13px" onclick="executeCancelOrder('${esc(orderId)}')">
+                Yes, Cancel Order
+              </button>
+              <button class="sec" onclick="closeModal()">Keep My Order</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function executeCancelOrder(orderId) {
+      closeModal();
+      try {
+        const r = await fetch(`/api/orders/${orderId}/cancel`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + S.token
+          }
+        });
+        const j = await r.json();
+        if (r.ok) {
+          toast('Order has been cancelled.');
+          await fetchMyOrders();
+          renderCustomerView();
+        } else {
+          toast(j.error || 'Could not cancel order');
+        }
+      } catch (e) { toast('Error cancelling order'); }
+    }
+
+    // Customer Add Items Modal
+    function openAddItemsModal(orderId) {
+      const activeDishes = DISHES.filter(d => !d.so);
+      $('#modalLayer').innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="row" style="margin-bottom:14px">
+              <h3>+ Add Items to Order #${esc(orderId)}</h3>
+              <button class="sec" style="padding:4px 10px;font-size:12px" onclick="closeModal()">✕</button>
+            </div>
+            <p class="mu" style="font-size:13px;margin-bottom:14px">Select dishes, extra injera, or drinks to add to your existing order:</p>
+            
+            <div style="max-height:300px;overflow-y:auto;border:1px solid var(--bd);border-radius:var(--r-md);padding:8px">
+              ${activeDishes.map(d => `
+                <div class="row" style="padding:8px;border-bottom:1px solid var(--bd-light)">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span style="font-size:24px">${d.e}</span>
+                    <div>
+                      <b style="font-size:14px">${nm(d)}</b>
+                      <div class="mu" style="font-size:12px">${etb(d.p)}</div>
+                    </div>
+                  </div>
+                  <input type="number" id="add-q-${d.id}" min="0" max="10" value="0" style="width:70px;margin:0;padding:6px 8px;text-align:center">
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:16px">
+              <button class="pri" style="flex:1;padding:13px" onclick="executeAddItems('${esc(orderId)}')">
+                Confirm & Add to Order
+              </button>
+              <button class="sec" onclick="closeModal()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function executeAddItems(orderId) {
+      const itemsToAdd = [];
+      DISHES.forEach(d => {
+        const input = $(`#add-q-${d.id}`);
+        if (input && +input.value > 0) {
+          itemsToAdd.push({ id: d.id, q: +input.value });
+        }
+      });
+
+      if (!itemsToAdd.length) return toast('Please select quantity for at least one item.');
+
+      closeModal();
+      try {
+        const r = await fetch(`/api/orders/${orderId}/add-items`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + S.token
+          },
+          body: JSON.stringify({ items: itemsToAdd })
+        });
+        const j = await r.json();
+        if (r.ok) {
+          toast('✓ Items added to your lunch order!');
+          await fetchMyOrders();
+          renderCustomerView();
+        } else {
+          toast(j.error || 'Could not add items');
+        }
+      } catch (e) { toast('Error adding items'); }
+    }
+
+    function closeModal() {
+      $('#modalLayer').innerHTML = '';
+    }
+
+    // Boot
+    checkAuth();
+    fetch('/api/menu').then(r => r.json()).then(m => {
+      if (m.dishes && m.dishes.length) DISHES = m.dishes;
+      window.serverMeta = m;
+      if (S.user) render();
+    }).catch(() => { if (S.user) render(); });
+
+    setInterval(() => {
+      if (S.user && S.custTab === 'orders') fetchMyOrders();
+    }, 4000);
+  </script>
+</body>
+</html>

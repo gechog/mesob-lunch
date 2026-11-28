@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mesob Lunch · Rider Courier Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --cd: #ffffff;
+      --cd-sub: #f1f5f9;
+      --tx: #0f172a;
+      --tx-sub: #334155;
+      --mu: #64748b;
+      --ac: #ff462d;
+      --ac-light: #fff1ef;
+      --ac-hover: #e02e17;
+      --ac-glow: rgba(255, 70, 45, 0.28);
+      --ok: #10b981;
+      --ok-light: #ecfdf5;
+      --bd: #e2e8f0;
+      --bd-light: #f1f5f9;
+      --sh-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --sh-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --sh-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      color-scheme: light;
+      box-sizing: border-box;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090d16;
+        --cd: #131926;
+        --cd-sub: #1e2638;
+        --tx: #f8fafc;
+        --tx-sub: #cbd5e1;
+        --mu: #94a3b8;
+        --ac: #ff5740;
+        --ac-light: #2a1513;
+        --ac-hover: #ff462d;
+        --ac-glow: rgba(255, 87, 64, 0.35);
+        --ok: #34d399;
+        --ok-light: #062b1e;
+        --bd: #242f45;
+        --bd-light: #1a2334;
+        --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+        --sh-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: 'Plus Jakarta Sans', system-ui, 'Noto Sans Ethiopic', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 70px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    a.btn-link {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a.btn-link {
+      cursor: pointer;
+      border: 1px solid var(--bd);
+      background: var(--cd);
+      border-radius: var(--r-md);
+      padding: 10px 16px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    button:active,
+    a.btn-link:active {
+      transform: scale(0.97);
+    }
+
+    .pri {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 4px 14px var(--ac-glow);
+    }
+
+    .pri:hover {
+      background: var(--ac-hover);
+    }
+
+    .sec {
+      background: var(--cd);
+      border: 1.5px solid var(--bd);
+      color: var(--tx);
+    }
+
+    .sec:hover {
+      border-color: var(--ac);
+      background: var(--cd-sub);
+    }
+
+    .ok-btn {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--bd);
+      border-radius: var(--r-md);
+      background: var(--cd);
+      color: var(--tx);
+      margin: 6px 0 12px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--ac);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      background: color-mix(in srgb, var(--cd) 88%, transparent);
+      border-bottom: 1px solid var(--bd);
+      padding: 12px 20px;
+    }
+
+    .header-inner {
+      max-width: 620px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rider-pill {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      padding: 3px 9px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 620px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--cd);
+      border: 1px solid var(--bd);
+      border-radius: var(--r-xl);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .mu {
+      color: var(--mu);
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bd);
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .pulse-dot.on {
+      background: var(--ok);
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.25);
+      animation: pulseRider 2s infinite;
+    }
+
+    @keyframes pulseRider {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .filter-tab {
+      flex: 1;
+      min-width: 100px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 24px;
+      border: 1.5px solid var(--bd);
+      background: var(--cd);
+    }
+
+    .filter-tab.on {
+      background: var(--tx);
+      color: var(--bg);
+      border-color: var(--tx);
+    }
+
+    .delivery-box {
+      background: var(--cd);
+      border: 1.5px solid var(--bd);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--sh-sm);
+      transition: transform 0.16s ease;
+    }
+
+    .delivery-box.mine {
+      border-color: color-mix(in srgb, var(--ok) 50%, var(--bd));
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    #toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: var(--sh-lg);
+      z-index: 200;
+      display: none;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r-xl);
+      max-width: 480px; width: 100%; padding: 24px; box-shadow: var(--sh-lg);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Header -->
+  <header id="riderHeader" style="display:none">
+    <div class="header-inner">
+      <div class="brand-title">
+        <span>🛵 Mesob Rider</span>
+        <span class="rider-pill">COURIER</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <a href="/admin"><button class="sec" style="font-size:11px;padding:6px 10px">👑 Admin</button></a>
+        <a href="/"><button class="sec" style="font-size:11px;padding:6px 10px">🍽️ Store</button></a>
+        <button class="sec" style="font-size:11px;padding:6px 10px;color:var(--ac)" onclick="logout()">🚪 Sign
+          Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Card -->
+    <div class="card" id="loginCard" style="margin-top:40px">
+      <div style="text-align:center;margin-bottom:18px">
+        <div style="font-size:46px;margin-bottom:6px">🛵</div>
+        <h2>Rider Courier Hub</h2>
+        <p class="mu" style="font-size:13px;margin-top:4px">Sign in to take delivery tasks, navigate to offices, and
+          broadcast live GPS.</p>
+      </div>
+      <form onsubmit="event.preventDefault();doLogin(this.ident.value, this.pwd.value)">
+        <label style="font-size:13px;font-weight:700">Rider Phone or Username
+          <input name="ident" placeholder="Username or 09…" autocomplete="username" required autofocus>
+        </label>
+        <label style="font-size:13px;font-weight:700">Password
+          <input type="password" name="pwd" placeholder="••••••••" autocomplete="current-password" required>
+        </label>
+        <button class="pri" style="width:100%;padding:14px;font-size:15px;margin-top:4px" type="submit">Sign In to Rider
+          Hub ➔</button>
+      </form>
+    </div>
+
+    <!-- Active Rider Interface -->
+    <div id="riderContent" style="display:none">
+      <!-- GPS Live Duty Card -->
+      <div class="card" style="background:linear-gradient(135deg,var(--cd) 0%,var(--cd-sub) 100%)">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:10px">
+            <i class="pulse-dot" id="gpsDot"></i>
+            <div>
+              <b style="font-size:16px" id="dutyText">Off Duty</b>
+              <div class="mu" style="font-size:12px" id="gpsSubText">Turn on live GPS sharing for customers and dispatch
+              </div>
+            </div>
+          </div>
+          <button id="dutyBtn" class="pri" style="padding:10px 18px" onclick="toggleDuty()">Go On Duty</button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab on" id="tabMine" onclick="setFilter('mine')">🎯 My Tasks</button>
+        <button class="filter-tab" id="tabUnassigned" onclick="setFilter('unassigned')">⚡ Available</button>
+        <button class="filter-tab" id="tabAll" onclick="setFilter('all')">📋 All Today</button>
+      </div>
+
+      <!-- Delivery List -->
+      <div id="deliveriesList"></div>
+    </div>
+  </main>
+
+  <div id="toast"></div>
+  <div id="modalLayer"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const today = new Date().toLocaleDateString('sv', { timeZone: 'Africa/Addis_Ababa' });
+
+    let token = localStorage.getItem('ml_rider_token') || '';
+    let meUser = null;
+    let ordersData = [];
+    let filterMode = 'mine';
+    let watchId = null;
+    let riderPos = null;
+    let wakeLock = null;
+    let lastPostTime = 0;
+
+    const km = (a, b, c, d) => {
+      const r = x => x * Math.PI / 180;
+      const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+      return 12742 * Math.asin(Math.sqrt(h));
+    };
+
+    function toast(msg) {
+      const el = $('#toast'); el.textContent = msg; el.style.display = 'block';
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.style.display = 'none', 3000);
+    }
+
+    const H = () => ({
+      ...(token ? { 'Authorization': 'Bearer ' + token } : {}),
+      'Content-Type': 'application/json'
+    });
+
+    async function doLogin(identifier, password) {
+      try {
+        const r = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const j = await r.json();
+        if (j.token && ['rider', 'admin'].includes(j.user?.role)) {
+          token = j.token;
+          localStorage.setItem('ml_rider_token', token);
+          toast(`✓ Welcome, Courier ${j.user.name}!`);
+          boot();
+        } else if (j.user && !['rider', 'admin'].includes(j.user.role)) {
+          toast('Account role is ' + j.user.role + '. Rider or admin access required.');
+        } else {
+          toast(j.error || 'Invalid credentials');
+        }
+      } catch (e) { toast('Connection error'); }
+    }
+
+    function logout() {
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      token = '';
+      localStorage.removeItem('ml_rider_token');
+      location.reload();
+    }
+
+    async function boot() {
+      if (!token) {
+        $('#riderHeader').style.display = 'none';
+        $('#loginCard').style.display = 'block';
+        $('#riderContent').style.display = 'none';
+        return;
+      }
+
+      try {
+        const meRes = await fetch('/api/auth/me', { headers: H() });
+        if (!meRes.ok) throw new Error('Unauth');
+        const meJson = await meRes.json();
+        meUser = meJson.user;
+        if (!['rider', 'admin'].includes(meUser?.role)) {
+          toast('Rider access required');
+          logout();
+          return;
+        }
+
+        $('#loginCard').style.display = 'none';
+        $('#riderHeader').style.display = 'block';
+        $('#riderContent').style.display = 'block';
+        loadOrders();
+      } catch (e) {
+        logout();
+      }
+    }
+
+    async function toggleDuty() {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        if (wakeLock) { wakeLock.release().catch(() => { }); wakeLock = null; }
+        updateDutyUI(false);
+        toast('Went off duty');
+        return;
+      }
+
+      if (!navigator.geolocation) return toast('Device does not support GPS.');
+
+      try { wakeLock = await navigator.wakeLock?.request('screen'); } catch (e) { }
+
+      watchId = navigator.geolocation.watchPosition(
+        pos => {
+          riderPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          updateDutyUI(true);
+          if (Date.now() - lastPostTime > 8000) {
+            lastPostTime = Date.now();
+            fetch('/api/rider/location', { method: 'POST', headers: H(), body: JSON.stringify(riderPos) }).catch(() => { });
+          }
+        },
+        () => {
+          toast('Location permission denied or unavailable');
+          updateDutyUI(false);
+        },
+        { enableHighAccuracy: true, maximumAge: 5000 }
+      );
+
+      updateDutyUI(true);
+      toast('✓ You are now ON DUTY with live GPS broadcast!');
+    }
+
+    function updateDutyUI(on) {
+      $('#gpsDot').className = 'pulse-dot' + (on ? ' on' : '');
+      $('#dutyText').textContent = on ? 'On Duty (Broadcasting GPS)' : 'Off Duty';
+      $('#dutyBtn').textContent = on ? 'Go Off Duty' : 'Go On Duty';
+      $('#dutyBtn').className = on ? 'sec' : 'pri';
+      $('#gpsSubText').textContent = on
+        ? (riderPos ? `📍 Lat: ${riderPos.lat.toFixed(4)}, Lng: ${riderPos.lng.toFixed(4)}` : '📡 Acquiring GPS lock…')
+        : 'Turn on live GPS sharing for customers and dispatch';
+    }
+
+    function setFilter(f) {
+      filterMode = f;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('on'));
+      if (f === 'mine') $('#tabMine').classList.add('on');
+      if (f === 'unassigned') $('#tabUnassigned').classList.add('on');
+      if (f === 'all') $('#tabAll').classList.add('on');
+      renderDeliveries();
+    }
+
+    async function loadOrders() {
+      try {
+        const r = await fetch('/api/staff/orders', { headers: H() });
+        if (!r.ok) { logout(); return; }
+        const j = await r.json();
+        ordersData = j.orders || [];
+        renderDeliveries();
+      } catch (e) { toast('Error loading orders'); }
+    }
+
+    function renderDeliveries() {
+      const ready = o => o.paid || o.pay === 'cod';
+      let list = ordersData.filter(o => ready(o) && o.dates.includes(today) && !(o.skipped || []).includes(today) && o.status !== 'cancelled');
+
+      if (filterMode === 'mine') {
+        list = list.filter(o => o.rider === meUser?.name);
+      } else if (filterMode === 'unassigned') {
+        list = list.filter(o => !o.rider);
+      }
+
+      // Sort by distance if rider position available
+      list.sort((a, b) => {
+        if (riderPos && a.lat && b.lat) {
+          return km(riderPos.lat, riderPos.lng, +a.lat, +a.lng) - km(riderPos.lat, riderPos.lng, +b.lat, +b.lng);
+        }
+        return String(a.slot).localeCompare(b.slot);
+      });
+
+      let h = '';
+      if (!list.length) {
+        const emptyLabels = {
+          mine: 'You have no assigned deliveries right now. Tap "Available" to claim lunch orders!',
+          unassigned: 'No unassigned orders available for today.',
+          all: 'No deliveries scheduled for today.'
+        };
+        h = `
+          <div class="card" style="text-align:center;padding:40px 16px">
+            <div style="font-size:42px;margin-bottom:8px">🛵</div>
+            <h3>Nothing Here</h3>
+            <p class="mu">${emptyLabels[filterMode]}</p>
+          </div>
+        `;
+      } else {
+        h = list.map(o => {
+          const isMine = o.rider === meUser?.name;
+          const st = o.status || 'confirmed';
+          const cash = o.pay === 'cod' ? Math.round(o.total / o.dates.length) : 0;
+          const dest = o.lat ? `${o.lat},${o.lng}` : '';
+          const navUrl = o.lat
+            ? `https://www.google.com/maps/dir/?api=1&destination=${dest}${riderPos ? `&origin=${riderPos.lat},${riderPos.lng}` : ''}`
+            : o.link;
+          const distStr = riderPos && o.lat
+            ? ` · ~${km(riderPos.lat, riderPos.lng, +o.lat, +o.lng).toFixed(1)} km away`
+            : '';
+
+          return `
+            <div class="delivery-box ${isMine ? 'mine' : ''}">
+              <div class="row">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <b style="font-size:16px">#${esc(o.id)}</b>
+                  <span style="background:var(--cd-sub);padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800">${esc(o.slot)}</span>
+                </div>
+                <div style="font-size:12px;font-weight:700">
+                  <span class="mu">${esc(st)}${distStr}</span>
+                </div>
+              </div>
+
+              <div style="font-size:15px;font-weight:800;margin:8px 0">
+                ${o.items.map(i => `${i.q}× ${esc(i.n)}`).join(', ')}
+              </div>
+
+              ${o.note ? `<div style="color:var(--ac);font-size:13px;font-weight:700;margin-bottom:6px">📝 ${esc(o.note)}</div>` : ''}
+
+              <div class="mu" style="font-size:13px;margin-bottom:6px">📍 ${esc(o.addr)}</div>
+
+              <div class="row" style="font-size:13px;padding-top:6px;border-top:1px solid var(--bd-light)">
+                <div>${cash ? `<b style="color:var(--ac);font-size:14px">💵 Collect COD: ETB ${cash}</b>` : '<span style="color:var(--ok);font-weight:700">✓ Prepaid</span>'}</div>
+                <div>${o.rider ? `<span style="font-weight:700;color:var(--ok)">Assigned: ${esc(o.rider)}</span>` : '<span class="mu">Unassigned</span>'}</div>
+              </div>
+
+              <!-- Action Grid -->
+              <div class="action-grid">
+                ${navUrl ? `<a class="btn-link sec" href="${esc(navUrl)}" target="_blank" rel="noopener">🧭 Navigate</a>` : ''}
+                <a class="btn-link sec" href="tel:${esc(o.phone)}">📞 Call Customer</a>
+
+                ${!o.rider ? `
+                  <button class="pri" style="grid-column:1/-1" onclick="claimOrder('${esc(o.id)}')">⚡ Take This Delivery</button>
+                ` : isMine ? (
+              st === 'way' ? `
+                    <button class="ok-btn" style="grid-column:1/-1;padding:12px" onclick="openRiderConfirmModal('${esc(o.id)}')">✅ Confirm Drop-off / Handed Over</button>
+                  ` : st === 'arrived' ? `
+                    <div style="grid-column:1/-1;background:var(--ok-light);border:1px solid var(--ok);color:var(--ok);font-weight:700;padding:10px;border-radius:10px;text-align:center;font-size:13px">
+                      📍 Handed Over · Awaiting Customer Receipt
+                    </div>
+                    <button class="sec" style="grid-column:1/-1;font-size:11px;padding:6px" onclick="setRiderStatus('${esc(o.id)}','delivered')">
+                      Customer confirmed in-person (Manual Override)
+                    </button>
+                  ` : st === 'delivered' ? `
+                    <div class="sec" style="grid-column:1/-1;text-align:center;font-weight:700;color:var(--ok)">🎉 Confirmed Received by Customer</div>
+                  ` : `
+                    <button class="pri" style="grid-column:1/-1" onclick="setRiderStatus('${esc(o.id)}','way')">🛵 Picked Up, On My Way ➔</button>
+                  `
+            ) : `
+                  <div class="mu" style="grid-column:1/-1;text-align:center;font-size:12px;padding:6px">Assigned to courier ${esc(o.rider)}</div>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      $('#deliveriesList').innerHTML = h;
+    }
+
+    function openRiderConfirmModal(orderId) {
+      const o = ordersData.find(x => x.id === orderId);
+      const cash = o && o.pay === 'cod' ? Math.round(o.total / o.dates.length) : 0;
+      $('#modalLayer').innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal-box" onclick="event.stopPropagation()">
+            <div style="text-align:center;margin-bottom:16px">
+              <div style="font-size:48px;margin-bottom:8px">📍🛵</div>
+              <h3>Confirm Delivery Drop-Off</h3>
+              <p style="font-size:14px;margin:12px 0;line-height:1.4">
+                Have you arrived at <b>${esc(o ? o.addr : '')}</b> and handed Order #<b>${esc(orderId)}</b> to the customer?
+              </p>
+              ${cash ? `
+                <div style="background:var(--ac-light);color:var(--ac);font-weight:800;padding:10px;border-radius:10px;margin-bottom:12px">
+                  💵 Did you collect ETB ${cash} Cash on Delivery?
+                </div>
+              ` : ''}
+              <p class="mu" style="font-size:12px">This will confirm arrival and prompt the customer to verify receipt.</p>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px">
+              <button class="ok-btn" style="flex:1;padding:13px" onclick="executeRiderDropOff('${esc(orderId)}')">
+                ✅ Yes, Handed to Customer
+              </button>
+              <button class="sec" onclick="closeModal()">Back / Not Yet</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function executeRiderDropOff(orderId) {
+      closeModal();
+      await setRiderStatus(orderId, 'arrived');
+    }
+
+    function closeModal() {
+      $('#modalLayer').innerHTML = '';
+    }
+
+    async function claimOrder(id) {
+      try {
+        const r = await fetch('/api/staff/orders/' + id, {
+          method: 'PATCH',
+          headers: H(),
+          body: JSON.stringify({ claim: true })
+        });
+        if (r.ok) {
+          toast(`✓ Order #${id} assigned to you!`);
+          loadOrders();
+        } else {
+          toast('Could not claim order');
+        }
+      } catch (e) { toast('Error claiming order'); }
+    }
+
+    async function setRiderStatus(id, status) {
+      try {
+        const r = await fetch('/api/staff/orders/' + id, {
+          method: 'PATCH',
+          headers: H(),
+          body: JSON.stringify({ status })
+        });
+        if (r.ok) {
+          toast(`✓ Status updated to ${status.toUpperCase()}`);
+          loadOrders();
+        } else {
+          toast('Could not update status');
+        }
+      } catch (e) { toast('Error updating status'); }
+    }
+
+    boot();
+    setInterval(() => {
+      if (token && $('#riderContent').style.display !== 'none') loadOrders();
+    }, 5000);
+  </script>
+</body>
+
+</html>
