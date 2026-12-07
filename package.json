@@ -7,7 +7,7 @@
     "dev": "node --watch server.js"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": "22.x"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

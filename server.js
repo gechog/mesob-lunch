@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 
 const {
   BOT_TOKEN,
-  PUBLIC_URL = 'http://localhost:3000',
+  PUBLIC_URL = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000',
   ADMIN_KEY = 'admin123',
   PORT = 3000,
   TELEBIRR_MODE = 'demo',
@@ -562,16 +562,18 @@ if (bot) {
     ctx.reply('Tap 🍽 Menu to order. / ለማዘዝ 🍽 Menu ይጫኑ።', { reply_markup: home() });
   });
 
-  bot.start();
+  if (!process.env.VERCEL) {
+    bot.start();
 
-  let sent = '';
-  setInterval(() => {
-    const hm = new Date().toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
-    if (hm === '20:00' && sent !== today() && STAFF_CHAT_ID) {
-      sent = today();
-      bot.api.sendMessage(STAFF_CHAT_ID, daily()).catch(() => {});
-    }
-  }, 30000);
+    let sent = '';
+    setInterval(() => {
+      const hm = new Date().toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+      if (hm === '20:00' && sent !== today() && STAFF_CHAT_ID) {
+        sent = today();
+        bot.api.sendMessage(STAFF_CHAT_ID, daily()).catch(() => {});
+      }
+    }, 30000);
+  }
 }
 
 // ---------- Express Application ----------
@@ -1033,8 +1035,12 @@ app.post('/api/rider/location', auth('rider'), (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(PORT, () => {
-  console.log(`🍲 Mesob Lunch server running on port ${PORT}`);
-  console.log(`📱 App URL: ${PUBLIC_URL}`);
-  console.log(`⚙️ Dashboards: ${PUBLIC_URL}/admin | ${PUBLIC_URL}/kitchen | ${PUBLIC_URL}/rider`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🍲 Mesob Lunch server running on port ${PORT}`);
+    console.log(`📱 App URL: ${PUBLIC_URL}`);
+    console.log(`⚙️ Dashboards: ${PUBLIC_URL}/admin | ${PUBLIC_URL}/kitchen | ${PUBLIC_URL}/rider`);
+  });
+}
+
+export default app;

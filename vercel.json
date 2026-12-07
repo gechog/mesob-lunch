@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "mesob.sqlite,public/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/kitchen", "destination": "/kitchen.html" },
+    { "source": "/rider", "destination": "/rider.html" }
+  ]
+}

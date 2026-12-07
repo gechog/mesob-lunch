@@ -6,7 +6,18 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const dbPath = process.env.DB_FILE || 'mesob.sqlite';
+const bundledDbPath = path.join(__dirname, 'mesob.sqlite');
+let dbPath = process.env.DB_FILE || bundledDbPath;
+
+// On Vercel serverless, the deployment directory is read-only; copy SQLite DB to /tmp
+if (process.env.VERCEL && !process.env.DB_FILE) {
+  const tmpDbPath = '/tmp/mesob.sqlite';
+  if (!fs.existsSync(tmpDbPath) && fs.existsSync(bundledDbPath)) {
+    fs.copyFileSync(bundledDbPath, tmpDbPath);
+  }
+  dbPath = tmpDbPath;
+}
+
 const sqlite = new DatabaseSync(dbPath);
 
 // Enable WAL mode for better concurrency and durability

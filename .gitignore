@@ -3,4 +3,5 @@ node_modules/
 *.sqlite-wal
 *.sqlite-shm
 *.zip
+*.exe
 .DS_Store
